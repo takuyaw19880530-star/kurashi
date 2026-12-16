@@ -383,6 +383,89 @@ header.top h1{font-family:var(--gothic);font-weight:700;letter-spacing:.055em}
 .k-amount,.k-metrics b,.k-graph button{font-family:Arial,var(--gothic)}
 @media(max-width:760px){.k-graph{max-width:100%;flex:1 0 41%}.k-metrics b{font-size:clamp(11px,3.54vw,16px)}.k-amount{font-size:clamp(26px,7.8vw,38px)}.k-graph button{min-width:25px}.k-graph small{font-size:10px}.k-hero-main{row-gap:14px}.k-hero-main>div:first-child{white-space:nowrap}}
 @media(max-width:370px){.k-graph{flex-basis:100%}.k-graph>div{justify-content:space-evenly}}
+
+/* 月次と長期の共通レイアウト */
+section.view{--teal:#11665e;--border:#dee6e4;font-size:14px;font-variant-numeric:tabular-nums}
+section.view :is(h2,h3,h4),.stat .v,.hero .big{font-family:var(--gothic);font-weight:700}
+section.view h3{font-size:16px}
+section.view .panel{border-radius:15px;border-color:var(--border)}
+section.view :is(button,select,summary){cursor:pointer}
+section.view [hidden],#emptyNote{display:none!important}
+section.view button:disabled{opacity:.4;cursor:default}
+@media(max-width:799px){nav.tabs button[aria-selected=true]{color:#086358;font-weight:700}}
+nav.tabs button[aria-selected=true] svg{stroke-width:2}
+.u-top,.u-row,.u-actions,.u-amt,.u-tab{display:flex;align-items:center;gap:9px}
+.u-top,.u-row,.u-amt{justify-content:space-between}
+.u-top{margin-bottom:14px;min-height:42px;flex-wrap:wrap}
+.u-top h2{font-size:22px}
+.u-tab{border:1px solid var(--border);background:white;border-radius:12px;padding:4px;gap:3px;margin:0 0 14px}
+.u-tab button{flex:1;font:inherit;font-size:13px;font-weight:600;border-radius:8px;border:0;background:none;color:#526679;padding:9px 3px}
+.u-tab button[aria-pressed=true]{background:#deefea;color:#0c6156}
+.u-hero{margin-bottom:14px}
+.u-hero .k-label{flex-wrap:wrap;gap:7px}
+.u-hero .k-metrics{padding-bottom:0}
+.u-hero .k-metrics>div:last-child{text-align:right}
+.u-hero .k-primary{background:#bdf2df;color:#123c46;margin-top:15px}
+.u-row{padding:11px 0;font-size:14px}
+.u-row+.u-row,.u-menu+.u-menu{border-top:1px solid #eaf0ee}
+.u-row b,.u-menu b{flex-shrink:0;text-align:right}
+.u-row small,.u-menu small,.u-dim{display:block;font-size:12px;line-height:1.6;color:#526979;font-weight:400}
+.u-row em,.u-menu em{display:inline-block;font-style:normal;white-space:nowrap;border-radius:7px;background:#e2f3ec;color:#126653;padding:3px 8px;font-size:12px;font-weight:600}
+.u-row em.wait,.u-menu em.wait{color:#8b541a;background:#fff0dc}
+.u-menu{display:flex;width:100%;background:none;align-items:center;gap:12px;font:inherit;font-size:14px;font-weight:600;text-align:left;color:inherit;border:0;padding:14px 0}
+.u-menu span:first-child{flex:1}
+.u-menu:after{content:'›';font:22px Arial;color:#4d7974}
+.u-menu:hover,.u-year:hover{color:#0c665b;background:#f7fbfa}
+.u-actions{flex-wrap:wrap;margin-top:8px}
+.u-muted{background:#e4f1ee;color:#0a6054}
+.u-col{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}
+.u-col>*{min-width:0}
+.u-amt{margin:10px 0}
+.u-amt span{flex:1;font-size:14px}
+.u-amt input,#uSearch,.u-top select,#uSaveDate{border:1px solid #cfdcd9;border-radius:9px;font:inherit;font-size:16px;background:#f9fbfb;padding:9px;color:inherit;max-width:100%;min-height:41px}
+.u-amt input{width:43%;text-align:right}
+.u-top select{font-size:14px;font-weight:600;background:white}
+#uSearch,#uSaveDate{width:100%;margin:4px 0 12px}
+.u-result{border-radius:10px;padding:13px;background:#e9f5f0;color:#135951}
+.u-result b{font-size:17px}
+.u-seg{display:flex;overflow:hidden;gap:2px;width:100%;border-radius:7px;height:12px;background:#edf3f2;margin:12px 0}
+.u-dot{display:inline-block;width:10px;height:10px;border-radius:4px;margin-right:9px}
+.u-fold>summary{font-size:15px;font-weight:600;padding:12px 0;cursor:pointer}
+.u-fold{border-top:1px solid var(--border);scroll-margin-top:18px}
+.u-fold[open]>summary{color:var(--teal)}
+.u-fold .toggle{display:flex;align-items:center;gap:7px;font-size:12px;line-height:1.5;color:#355462;margin:6px 0}
+.u-fold input[type=checkbox],.u-row input[type=checkbox]{accent-color:var(--teal);width:18px;height:18px;flex-shrink:0;margin:0 8px 2px 0;vertical-align:middle}
+.u-year{display:grid;grid-template-columns:42px 1fr minmax(106px,auto) 9px;align-items:center;column-gap:8px;text-align:left;font:inherit;color:inherit;border:none;background:none;padding:13px 0;width:100%;border-bottom:1px solid #eaf0ee}
+.u-year b{text-align:right;font-size:14px}
+.u-year i{display:block;height:8px;border-radius:4px}
+.u-year span:last-child{font-size:20px;color:var(--teal)}
+.u-bars{display:grid;gap:4px}
+.u-warn{color:#9e4730}
+.u-good{color:#0a695c}
+#uSlide{width:100%;accent-color:var(--teal);margin:14px 0}
+.u-sheet,[id^=u],#kSettings,#kHelp{scroll-margin-top:14px}
+.u-sheet[open]>summary{border-bottom:1px solid var(--border);padding-bottom:14px}
+section.view .u-sheet>.panel{border:0;padding:0;margin:0}
+.u-sheet>.panel>h2{display:none}
+#uLedgerTop{margin-bottom:12px}
+#v-ledger .monthbar{margin:0 0 8px}
+#v-ledger .mstrip{margin-bottom:12px;position:relative}
+#uLedgerTop .k-box{padding-top:12px;padding-bottom:11px}
+#uLedgerTop .u-row{gap:6px}
+#uLedgerTop .u-actions{justify-content:space-between}
+#uLedgerTop .k-label{justify-content:space-between}
+#uLedgerTop .k-label button{color:white;font-weight:600;border:none;background:#ffffff1a;border-radius:8px;font-size:13px;padding:9px 12px}
+#uLedgerTop .u-menu{padding:10px 0}
+#uRecord .u-tab{margin:12px 0}
+#uLong .hero{padding-bottom:19px}
+#uLong .hero .big{font-size:28px}
+#v-setup .k-box{padding-top:13px;padding-bottom:13px}
+#v-setup .u-menu{padding:12px 0}
+#v-setup .k-box>summary{font-size:15px}
+@media(min-width:800px){#uLedgerTop .k-hero,#uLedgerTop .k-box{margin-bottom:0}#uLedgerTop .u-col{align-items:stretch}#uLedgerTop .k-hero{display:flex;flex-direction:column;justify-content:center}}
+@media(max-width:799px){.u-col{display:block}.u-top h2{font-size:20px}.u-hero .k-metrics b{font-size:clamp(12px,3.7vw,17px)}.u-tab button,.u-actions button{font-size:13px}section.view .panel{padding:15px}.u-top{margin-bottom:10px}}
+@media(max-width:370px){.u-top select{font-size:13px;padding:6px}.u-amt span,.u-menu{font-size:13px}.u-menu{gap:6px}.u-top h2{font-size:18px}.u-hero .k-metrics{gap:2px}}
+
 </style>
 </head>
 <body>
@@ -395,18 +478,18 @@ header.top h1{font-family:var(--gothic);font-weight:700;letter-spacing:.055em}
     <button role="tab" data-v="ledger" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M5 3h11l4 4v14H5z"/><path d="M9 9h7M9 13h7M9 17h4"/></svg><span>記録</span></button>
     <button role="tab" data-v="proj" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 20V9M10 20V4M16 20v-7M22 20H2"/></svg><span>年表</span></button>
     <button role="tab" data-v="assets" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>資産</span></button>
-    <button role="tab" data-v="setup" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg><span>前提</span></button>
+    <button role="tab" data-v="setup" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg><span>設定</span></button>
   </nav>
 </header>
 
 <main>
   <div id="pwaNote"></div>
   <div class="banner info" id="emptyNote">
-    全体のバックアップは「前提」で復元できます。
+    全体のバックアップは「設定」で復元できます。
     入力した内容はこの端末のブラウザにだけ保存され、どこにも送信されません。
   </div>
   <div id="storagewarn" class="banner draft" hidden>
-    このブラウザでは保存が使えません。入力はページを閉じると消えます。「前提」タブの<b>書き出し</b>でファイルに残してください。
+    このブラウザでは保存が使えません。入力はページを閉じると消えます。「設定」タブの<b>書き出し</b>でファイルに残してください。
   </div>
 
   <!-- 見通し -->
@@ -418,13 +501,13 @@ header.top h1{font-family:var(--gothic);font-weight:700;letter-spacing:.055em}
       <div id="recapBody"></div>
     </div>
     <div class="hero">
-      <p class="lede">仕事を辞めても資産で暮らせるようになる年齢</p>
+      <p class="lede">設定した必要資産に届く年齢の目安</p>
       <p class="big num" id="fireAge">—</p>
       <p class="note" id="fireNote"></p>
     </div>
     <div class="panel">
       <h2>純資産の推移</h2>
-      <p class="sub">金融資産からローン残高を引いた額。金色の線に届いた年が、資産で暮らせるようになる時点です。</p>
+      <p class="sub">金融資産からローン残高を引いた額。金色の線は、生活費と予備費の合計の85%を設定した取り崩し率で割った目標額です。</p>
       <div class="chartwrap"><svg class="chart" id="horizon" viewBox="0 0 720 240" preserveAspectRatio="xMidYMid meet" role="img" aria-label="純資産の推移"></svg></div>
       <div class="legend" id="horizonLegend">
         <span><i style="background:#1B2A41"></i>純資産</span>
@@ -471,7 +554,7 @@ header.top h1{font-family:var(--gothic);font-weight:700;letter-spacing:.055em}
 
     <div class="panel">
       <h2>その月に動いたお金</h2>
-      <p class="sub">口座から出入りした額を、そのままの金額で。</p>
+      <p class="sub">口座の金額を入力すると自動で保存します。この欄の貯蓄配分には「設定」の定例額・貯蓄の扱いを使います。</p>
       <div id="ledgerForm"></div>
       <div class="ledger-total" id="ledgerTotal">
         <span class="k">差額（手元に残った額）</span><span class="v num" id="ledgerDiff">—</span>
@@ -497,15 +580,15 @@ header.top h1{font-family:var(--gothic);font-weight:700;letter-spacing:.055em}
     <div id="kPreview" role="status"></div>
     <div id="kRoot"></div>
     <details id="kHelp" class="k-box"><summary>取り込み方・テキスト貼り付け</summary>
-      <p>最初はこの画面の「取り込む」で、集計済みの月別JSONを選びます。全体のバックアップは「前提」から読み込めます。</p>
-      <p>毎月はJCBの確定CSV、給与口座と住宅ローン口座の明細が基本です。通帳CSVは「記録」で確認します。本人と家族の振込名は「前提」で指定してください。貯蓄・証券口座は資金移動がある月や残高確認時に追加します。</p>
+      <p>最初はこの画面の「取り込む」で、集計済みの月別JSONを選びます。全体のバックアップは「設定」から読み込めます。</p>
+      <p>毎月はJCBの確定CSV、給与口座と住宅ローン口座の明細が基本です。通帳CSVは「記録」で確認します。本人と家族の振込名は「設定」で指定してください。貯蓄・証券口座は資金移動がある月や残高確認時に追加します。</p>
       <p>スクショはChatGPTに送って月別JSONに変換してください。口座番号や氏名は隠して構いません。アプリ内での画像認識はありません。</p>
       <details><summary>チャットへの依頼文を表示</summary>
-       <textarea id="kPrompt" readonly rows="6" onclick="this.select()">この銀行明細を「暮らしの見通し」の月別JSONファイルにしてください。例 {"format":"kurashi-month-v1","months":{"2027-01":{"bank":{"salA":100,"jcb":50},"day":16,"note":"暫定"}}}。金額は円の正の整数、同月は全口座合計。例の数字を使わず、途中月のみdayに集計日を付けてください。口座間振替、証券からの振替を除外。salA 給与（児童手当込み）、bonus 賞与、spouse 家族入金、solar 売電、othIn その他収入、mort 住宅、orico オリコ総額、jcb JCB引落、smbc 三井住友カード、meiji 明治安田、water 水道、parking 駐車場、cash 現金引出、ideco 確定拠出、othOut その他。カード利用明細は別取り込み。氏名・番号は省略、重複を除き、不明点はnoteに記載。既存の月は銀行分を置き換えるので月の全明細を含めてください。</textarea>
+       <textarea id="kPrompt" readonly rows="6" onclick="this.select()">この銀行明細を「暮らしの見通し」の月別JSONファイルにしてください。例 {"format":"kurashi-month-v1","months":{"2027-01":{"bank":{"salA":100,"jcb":50},"day":16,"note":"暫定"}}}。金額は円の正の整数、同月は全口座合計。例の数字を使わず、途中月のみdayに集計日を付けてください。口座間振替、証券からの振替を除外。salA 給与（児童手当込み）、bonus 賞与、spouse 家族入金、solar 売電、othIn その他収入、mort 住宅、orico オリコ総額、jcb JCB引落、smbc 三井住友カード、meiji 明治安田、water 水道、parking 駐車場、cash 現金引出、ideco 確定拠出、othOut その他。カード利用明細は別取り込み。氏名・番号は省略、重複を除き、不明点はnoteに記載。4口座すべての同日時点の残高が分かる場合のみbankと同じ階層にbalanceを給与口座・貯蓄口座・住宅口座・ハイブリッドの順の整数4つの配列で追加。既存の月は銀行分を置き換えるので月の全明細を含めてください。</textarea>
        <button id="kCopy" class="k-jump">依頼文をコピー</button></details>
       <textarea id="kText" rows="3" placeholder="月別JSONの文字を貼り付け" aria-label="月別JSON"></textarea>
       <div class="k-actions"><button class="k-primary" id="kPaste">内容を確認</button><button class="k-jump" id="kBankLink">記録を開く ↗</button></div>
-      <p>保存先はこのブラウザです。端末を替える前に「前提」から控えを書き出してください。</p>
+      <p>保存先はこのブラウザです。端末を替える前に「設定」から控えを書き出してください。</p>
     </details>
     <details class="k-box" id="kSettings"><summary>家計の設定・月の目標</summary>
       <form id="kPlan">
@@ -654,7 +737,7 @@ header.top h1{font-family:var(--gothic);font-weight:700;letter-spacing:.055em}
     <div class="panel">
       <h2>毎月の定例額</h2>
       <p class="sub">記録タブに最初から入る金額。ボーナス月や隔月の請求は、その月だけ変えておきます。単位は円。<br>
-        「貯蓄扱い」にチェックを入れた項目は、支出ではなく貯蓄として数えます。手元に残る差額は変わりません。</p>
+        「貯蓄扱い」は記録の入力欄・ふりかえり・長期試算に適用します。手元に残る差額は変わりません。</p>
       <details>
         <summary>金額の表を開く</summary>
         <div class="tablewrap" style="margin-top:8px"><table class="grid" id="recTable"></table></div>
@@ -721,11 +804,11 @@ var ITEMS=[
  {k:"othIn", n:"その他の収入",              m:[0,0,0,0,0,0,0,0,0,0,0,0], h:"還付金・給付金など"},
 
  {g:"口座から出た額", sign:-1},
- {k:"mort",  n:"住宅ローン",                m:[0,0,0,0,0,0,0,0,0,0,0,0], home:true, h:"ボーナス加算は1月と7月"},
+ {k:"mort",  n:"住宅ローン",                m:[0,0,0,0,0,0,0,0,0,0,0,0], home:true, h:"ボーナス返済を含む実際の引落額"},
  {k:"orico", n:"オリコ（車ローン＋カード）",m:[0,0,0,0,0,0,0,0,0,0,0,0]},
  {k:"jcb",   n:"JCBカード（請求額）",       m:[0,0,0,0,0,0,0,0,0,0,0,0], h:"保険・通信も含んだ請求額のまま"},
  {k:"smbc",  n:"三井住友カード",            m:[0,0,0,0,0,0,0,0,0,0,0,0]},
- {k:"meiji", n:"明治安田生命",              m:[0,0,0,0,0,0,0,0,0,0,0,0], inv:false, h:"貯蓄として集計する場合は「前提」で変更できます"},
+ {k:"meiji", n:"明治安田生命",              m:[0,0,0,0,0,0,0,0,0,0,0,0], inv:false, h:"貯蓄として集計する場合は「設定」で変更できます"},
  {k:"sonpo", n:"損害保険（自動車・火災）",  m:[0,0,0,0,0,0,0,0,0,0,0,0]},
  {k:"water", n:"水道",                      m:[0,0,0,0,0,0,0,0,0,0,0,0], h:"偶数月"},
  {k:"catv",  n:"ケーブルテレビ",            m:[0,0,0,0,0,0,0,0,0,0,0,0], h:"9月"},
@@ -750,11 +833,11 @@ var SETUP=[
 
  {g:"収入（手取り・年額）", auto:"income"},
  {k:"incNow",n:"世帯の手取り年収（いま）", v:0, u:"円", h:"賞与を含み、児童手当は除いた額。見通しでは子の年齢に応じて別に加算します"},
- {k:"incYear",n:"収入が変わる年", v:2030, u:"年", h:"奥様が復職する年"},
- {k:"incDelta",n:"その年からの増減額", v:0, u:"円", h:"復職で増える分。減る場合はマイナス"},
+ {k:"incYear",n:"収入が変わる年", v:2030, u:"年", h:"世帯の手取りが変わる予定年"},
+ {k:"incDelta",n:"その年からの増減額", v:0, u:"円", h:"減る場合はマイナス"},
  {k:"raise", n:"昇給率", v:0.5, u:"%", pct:true},
  {k:"childInSalary",n:"児童手当は給与に含まれている", v:1, kindOverride:"check", u:"",
-   h:"公務員は給与と一緒に支給されるのが通例。チェックすると記録タブでは内数扱いになり、二重計上を防ぎます"},
+   h:"チェックすると記録タブでは内数扱いになり、二重計上を防ぎます"},
  {k:"ch1",   n:"児童手当（3歳未満・1人年額）", v:0, u:"円"},
  {k:"ch2",   n:"児童手当（3〜18歳・1人年額）", v:0, u:"円"},
 
@@ -768,7 +851,7 @@ var SETUP=[
  {k:"edu1",n:"小学校", v:0, u:"円"},
  {k:"edu2",n:"中学校", v:0, u:"円"},
  {k:"edu3",n:"高校",   v:0, u:"円"},
- {k:"edu4",n:"大学",   v:0, u:"円", h:"私立文系・自宅外の目安"},
+ {k:"edu4",n:"大学",   v:0, u:"円", h:"学費や仕送りなどの想定額"},
 
  {g:"住宅ローン", auto:"hbal"},
  {k:"hBal", n:"残高", v:0, u:"円"},
@@ -776,7 +859,7 @@ var SETUP=[
  {k:"hPay", n:"年間返済額", v:0, u:"円", h:"記録が12ヶ月そろえばその実績、なければ定例額の合計。どちらも無ければ手入力"},
  {k:"hRevY",n:"返済額が見直される年", v:2030, u:"年", h:"変動金利の5年ルールなど"},
  {k:"hPay2",n:"見直し後の年間返済額", v:0, u:"円", h:"見直し時の残高と金利で再計算された額。改定通知が来たら実額に直す"},
- {k:"hEx",  n:"追加の繰上返済（年額）", v:0, u:"円", h:"控除が切れる2036年までは0で"},
+ {k:"hEx",  n:"追加の繰上返済（年額）", v:0, u:"円", h:"追加で返済する予定額"},
  {k:"hDed", n:"住宅ローン控除の年額（上限）", v:0, u:"円", h:"年末残高の0.7%。年末調整や確定申告の還付額に合わせてください"},
  {k:"hDedEnd",n:"控除が終わる年", v:2035, u:"年", h:"入居年から13年間など"},
 
@@ -784,7 +867,7 @@ var SETUP=[
  {k:"cBal", n:"残高", v:0, u:"円"},
  {k:"cRate",n:"金利", v:2.0, u:"%", pct:true},
  {k:"cPay", n:"年間返済額", v:0, u:"円", h:"契約上の額。引落にカード利用分が混ざる場合は注意"},
- {k:"cEx",  n:"追加の繰上返済（年額）", v:0, u:"円", h:"余ったらまずここへ"},
+ {k:"cEx",  n:"追加の繰上返済（年額）", v:0, u:"円", h:"追加で返済する予定額"},
 
  {g:"資産と運用", auto:"asset"},
  {k:"asset", n:"金融資産の現在額", v:0, u:"円", h:"資産タブで残高を保存すると自動で入ります"},
@@ -1032,7 +1115,7 @@ function chFor(a){if(a<0)return 0;if(a<3)return S("ch1");if(a<=18)return S("ch2"
 function project(alt){
   if(alt) return withSetup(alt,function(){return project();});
   var rows=[], startYear=THIS_YEAR, startAge=THIS_YEAR-S("birth");
-  var N=Math.max(1, 66-startAge);
+  var N=Math.min(100,Math.max(1, 66-startAge));
   var fa=S("asset"), hb=S("hBal"), cb=S("cBal");
   var r=P("ret"), hr=P("hRate"), cr=P("cRate"), inf=P("infl"), rz=P("raise");
   for(var i=0;i<N;i++){
@@ -1443,6 +1526,7 @@ function applyImport(res,useFill,only){
     rec.__acc=acc;
     rec.__done=true;
     if(prev&&prev.__part)rec.__part=true;
+    if(prev&&prev.__balance){rec.__balance=prev.__balance;rec.__balanceDay=prev.__balanceDay||(Number.isInteger(prev.__part)?prev.__part:null);}
     if(prev&&prev.__note)rec.__note=prev.__note;
     if(mk===mKey(THIS_YEAR,NOW.getMonth()+1))rec.__part=true;
     if(prev&&prev.__autoInv!==undefined)rec.__autoInv=prev.__autoInv;
@@ -1537,7 +1621,7 @@ function renderImport(res){
   }
   h+='<div class="btnrow"><button class="btn" id="impApply">この内容で記録する</button>'
     +'<button class="btn ghost" id="impCancel">やめる</button></div></div>';
-  host.innerHTML=h;
+  host.innerHTML=h;host.scrollIntoView({block:"start"});
   host.querySelectorAll("input[data-accf]").forEach(function(inp){
     inp.addEventListener("change",function(){
       var fi=res.files[+inp.dataset.accf], v=(inp.value||"").trim();
@@ -1831,7 +1915,7 @@ function buildLedger(){
       var rec=DB.months[curMonth];
       if(!rec){rec=DB.months[curMonth]={}; if(curMonth===mKey(THIS_YEAR,NOW.getMonth()+1))rec.__part=true; var mn=Number(curMonth.split("-")[1]);
         itemsOnly().forEach(function(x){rec[x.k]=recVal(x.k,mn);}); rec.__done=true;}
-      rec[f.k]= e.target.value===""?0:parseNum(e.target.value);selectedK=curMonth;if(rec.__part){rec.__part=true;delete rec.__balance}if(f.k==="jcb")kSyncInvest(curMonth,false);
+      rec[f.k]= e.target.value===""?0:parseNum(e.target.value);selectedK=curMonth;if(f.k==="jcb")kSyncInvest(curMonth,false);
       rec.__done=true; save(); renderAll();
     });
   });
@@ -1851,7 +1935,7 @@ function buildAssets(){
       DB.assets[f.k]=e.target.value===""?0:parseNum(e.target.value);save();renderAssets();
     });
   });
-  document.getElementById("snapDate").value=NOW.toISOString().slice(0,10);
+  document.getElementById("snapDate").value=uToday();
 }
 
 /* ============ renderers ============ */
@@ -1876,20 +1960,20 @@ function renderBackup(){
   if(!host)return;
   var msg = b.last
     ? "最後の書き出し："+b.last+"（"+b.days+"日前）"+(b.fresh>0?"／それ以降に"+b.fresh+"ヶ月ぶん記録":"")
-    : (b.recs>0?"まだ一度も書き出していません。記録が"+b.recs+"ヶ月ぶんあります。":"まだ記録がありません。");
+    : (b.recs>0?"まだ一度も書き出していません。記録が"+b.recs+"ヶ月ぶんあります。":hasData()?"まだ書き出していません。":"まだ記録がありません。");
   host.innerHTML='<div class="banner '+(b.warn?"draft":"info")+'">'
     +(b.warn?"<b>書き出しをおすすめします。</b><br>":"")+msg
     +(b.warn?"<br>この端末のブラウザにしか保存されていないため、消えると元に戻せません。":"")+'</div>';
 }
 function renderStrip(){
   var host=document.getElementById("mStrip"); if(!host)return;
-  var end=defaultMonth(); if(curMonth>end) end=curMonth;
+  var end=defaultMonth(); if(curMonth>end||shiftMonth(end,-11)>curMonth) end=curMonth;
   var h="",k=end;
   var arr=[]; for(var i=0;i<12;i++){arr.unshift(k);k=shiftMonth(k,-1);}
   arr.forEach(function(x){
     var d=DB.months[x]&&DB.months[x].__done;
     h+='<button data-m="'+x+'" class="'+(d?"done":"")+(x===curMonth?" cur":"")+'">'
-      +Number(x.split("-")[1])+'月<span class="d">'+(d?"記録済":"未記録")+'</span></button>';
+      +Number(x.split("-")[1])+'月<span class="d">'+(d?(DB.months[x].__part?"暫定":"確定"):DB.card[x]?"JCB":"未記録")+'</span></button>';
   });
   host.innerHTML=h;
   host.querySelectorAll("button[data-m]").forEach(function(b){
@@ -2034,6 +2118,7 @@ function renderLedger(){
       }
     }
   });
+  uLedger();
   var t=monthTotals(vals);
   var g={};ITEMS.forEach(function(f){if(f.g)g[f.g]=0;});
   var cur="";ITEMS.forEach(function(f){if(f.g){cur=f.g;return;}
@@ -2051,7 +2136,7 @@ function renderLedger(){
   document.getElementById("lg-save").textContent=yen(t.invest);
 
   document.getElementById("ledgerBanner").innerHTML = done
-    ? (DB.months[curMonth].__part?'<div class="banner draft">暫定 ・ 月末の確認後に「家計」で確定できます。</div>':'<div class="banner done">記録済み</div>')
+    ? (DB.months[curMonth].__part?'<div class="banner draft">暫定 ・ 月末の確認後に上の「月を確定」で集計に含められます。</div>':'<div class="banner done">記録済み</div>')
     : '<div class="banner draft">薄い文字は定例額です。違うところを直して<b>この月を記録する</b>へ。</div>';
   document.getElementById("ledgerBtns").innerHTML = done
     ? '<button class="btn ghost sm" id="unrec">記録を取り消す</button><button class="btn ghost sm" id="refill">定例額に戻す</button>'
@@ -2061,13 +2146,14 @@ function renderLedger(){
     var rec={},mn=Number(curMonth.split("-")[1]);
     itemsOnly().forEach(function(f){rec[f.k]=vals[f.k];});
     markRecap(curMonth);
+    if(curMonth>=uToday().slice(0,7))rec.__part=true;
     rec.__done=true;DB.months[curMonth]=rec;selectedK=curMonth;kSyncInvest(curMonth,false);save();
     var recorded=curMonth, nx=shiftMonth(curMonth,1);
     recapMonth=recorded;
     if(nx<=defaultMonth())curMonth=nx;
     renderAll();
     var bs=backupState();
-    toast(bs.warn?mLabelOf(recorded)+"を記録。前提タブで書き出しをどうぞ":mLabelOf(recorded)+"を記録しました。見通しタブにふりかえりがあります");
+    toast(bs.warn?mLabelOf(recorded)+"を記録。設定タブで書き出しをどうぞ":mLabelOf(recorded)+"を記録しました。見通しタブにふりかえりがあります");
   };
   if((b=document.getElementById("unrec"))) b.onclick=function(){
     if(!confirm("この月の銀行の記録を削除しますか？"))return;delete DB.months[curMonth];save();renderAll();toast("記録を取り消しました");
@@ -2075,6 +2161,7 @@ function renderLedger(){
   if((b=document.getElementById("refill"))) b.onclick=function(){if(!confirm("この月の銀行の記録を定例額で置き換えますか？"))return;
     var mn=Number(curMonth.split("-")[1]),rec={};
     itemsOnly().forEach(function(f){rec[f.k]=recVal(f.k,mn);});
+    if(curMonth>=uToday().slice(0,7))rec.__part=true;
     rec.__done=true;DB.months[curMonth]=rec;selectedK=curMonth;kSyncInvest(curMonth,false);save();renderAll();toast("定例額に戻しました");
   };
 
@@ -2117,7 +2204,7 @@ function renderAssets(){
     DB.snaps.slice().reverse().forEach(function(s,i){
       var idx=DB.snaps.length-1-i, pv=idx>0?DB.snaps[idx-1]:null;
       var dd=pv?(s.net-pv.net):null;
-      h+='<tr><td>'+s.date+'</td><td>'+man(s.asset)+'</td><td>'+man(s.liab)+'</td>'
+      h+='<tr><td>'+escK(s.date)+'</td><td>'+man(s.asset)+'</td><td>'+man(s.liab)+'</td>'
         +'<td class="'+(s.net>=0?"pos":"neg")+'"><b>'+man(s.net)+'</b></td>'
         +'<td class="'+(dd===null?"":(dd>=0?"pos":"neg"))+'">'
         +(dd===null?"—":((dd>=0?"＋":"−")+man(Math.abs(dd))))+'</td>'
@@ -2125,7 +2212,7 @@ function renderAssets(){
     });
     t.innerHTML=h+'</tbody>';
     t.querySelectorAll("button[data-del]").forEach(function(b){
-      b.onclick=function(){DB.snaps.splice(+b.dataset.del,1);save();renderAll();toast("削除しました");};
+      b.onclick=function(){if(!confirm("この日の純資産の記録を削除しますか？"))return;DB.snaps.splice(+b.dataset.del,1);save();renderAll();toast("削除しました");};
     });
     var pts=DB.snaps.map(function(s){return {age:s.date.slice(0,7),net:s.net,asset:s.asset};});
     var xt=[];
@@ -2217,7 +2304,7 @@ function renderProj(rows){
       +'<td class="'+(a.net===null?"":(a.net>=0?"pos":"neg"))+'"><b>'
       +(a.net===null?"—":man(a.net))+'</b></td></tr>';
   });
-  var pc=1,ph=1,fired=false;
+  var pc=S("cBal"),ph=S("hBal"),fired=false;
   rows.forEach(function(d){
     var tag="",mile=false;
     if(pc>0&&d.cBal<=0){tag+='<span class="tag">車完済</span>';mile=true;}
@@ -2239,12 +2326,12 @@ function advice(rows,need){
 
   if(bs.warn) out.push({p:95,t: bs.last
     ? "書き出しが"+bs.days+"日前で、それ以降に"+bs.fresh+"ヶ月ぶん記録しています。記録はこの端末のブラウザにしかありません。"
-    : "まだ一度も書き出していません。記録が消えると元に戻せないので、前提タブから書き出してください。"});
+    : "まだ一度も書き出していません。記録が消えると元に戻せないので、設定タブから書き出してください。"});
 
   if(S("hBal")>0&&S("hPay")<=0) out.push({p:99,
     t:"住宅ローンの年間返済額が0です。このままだと残高が減らず、利息で増える計算になります。定例額に毎月の返済額を入れるか、年間返済額を直接入れてください。"});
   if(S("cBal")>0&&S("cPay")<=0) out.push({p:99,
-    t:"車ローンの年間返済額が0です。このままだと残高が減りません。前提タブに年間返済額を入れてください。"});
+    t:"車ローンの年間返済額が0です。このままだと残高が減りません。設定タブに年間返済額を入れてください。"});
   var fire=null; rows.forEach(function(d){if(!fire&&d.net>=need)fire=d;});
   if(!fire) out.push({p:92,t:"いまの前提では、65歳までに必要資産"+man(need)+"円に届きません。暮らしの費用か積立の想定を見直してください。"});
 
@@ -2252,16 +2339,6 @@ function advice(rows,need){
     var up=Math.round((S("hPay2")-S("hPay"))/12);
     if(up>0) out.push({p:82,t:S("hRevY")+"年に住宅ローンの返済額が見直されます。金利が今のままでも月"+fmtMoney(up)+"円増える計算です。"});
   }
-  if(y<=S("hDedEnd") && S("hBal")>0){
-    var dr=Math.min(S("hDed"),S("hBal")*0.007)/S("hBal")*100;
-    var eff=P("hRate")*100-dr;
-    out.push({p:78,t:"住宅ローン控除が"+S("hDedEnd")+"年まで効いていて、実質の金利は年"+eff.toFixed(2)
-      +"%です。この間の繰上返済は割に合いません。"});
-  } else if(S("hBal")>0){
-    out.push({p:78,t:"住宅ローン控除が終わっています。金利"+(P("hRate")*100).toFixed(2)
-      +"%がそのまま効くので、繰上返済の効果を試す時期です。"});
-  }
-
   if(recs<12) out.push({p:72,t:"記録は"+recs+"ヶ月ぶんです。あと"+(12-recs)
     +"ヶ月そろうと、収入と暮らしの費用を実績から自動で計算できます。"});
 
@@ -2271,14 +2348,6 @@ function advice(rows,need){
     var ls=DB.snaps[DB.snaps.length-1].date;
     var dd=Math.floor((Date.now()-new Date(ls+"T00:00:00").getTime())/86400000);
     if(dd>=180) out.push({p:66,t:"資産の記録が"+dd+"日前です。残高を更新すると見通しの出発点が正しくなります。"});
-  }
-
-  if(S("cBal")>0){
-    var rr=P("ret")*100, cr=P("cRate")*100;
-    out.push({p:62,t: rr>cr
-      ? "車のローンは金利"+cr.toFixed(1)+"%、残り"+man(S("cBal"))+"円。利回りを"+rr.toFixed(1)
-        +"%と置いているので、計算上は繰上返済より投資が有利です。確実さを取るなら繰上返済という選び方になります。"
-      : "車のローンは金利"+cr.toFixed(1)+"%で、利回りの想定"+rr.toFixed(1)+"%を上回ります。余ったお金はまずここへ。"});
   }
 
   // 教育費のピーク（働いていて、かつ教育費が出ている年だけを見る）
@@ -2293,10 +2362,10 @@ function advice(rows,need){
   }
 
   if(!DB.scenarios.length&&fire)
-    out.push({p:44,t:"前提タブで条件に名前をつけて保存すると、見通しのグラフに重ねて比べられます。繰上返済や保険の見直しを試すときに使えます。"});
+    out.push({p:44,t:"設定タブで条件に名前をつけて保存すると、見通しのグラフに重ねて比べられます。繰上返済や保険の見直しを試すときに使えます。"});
 
   if(!cardMonths().length)
-    out.push({p:42,t:"内訳タブでカードの明細を取り込むと、請求額の中身が何に使われているか分かります。"});
+    out.push({p:42,t:"家計タブでカードの明細を取り込むと、請求額の中身が何に使われているか分かります。"});
 
   out.sort(function(a,b){return b.p-a.p;});
   return out.slice(0,3);
@@ -2310,7 +2379,7 @@ function renderAdvice(rows,need){
     : '<p class="footnote" style="padding-left:0;margin-top:0">いまのところ気になる点はありません。</p>';
 }
 function renderHome(rows){
-  var need=needAsset(),fire=null,cross=null,carY=null,homeY=null,pc=1,ph=1,fi=-1;
+  var need=needAsset(),fire=null,cross=null,carY=null,homeY=null,pc=S("cBal"),ph=S("hBal"),fi=-1;
   rows.forEach(function(d,i){
     if(!fire&&d.net>=need){fire=d;fi=i;}
     if(!cross&&d.net>=0)cross=d;
@@ -2331,7 +2400,7 @@ function renderHome(rows){
   var lg=document.getElementById("horizonLegend");
   if(lg) lg.innerHTML='<span><i style="background:#1B2A41"></i>いまの前提</span>'
     +'<span><i style="background:#C9A227"></i>必要資産</span>'
-    +scn.map(function(x){return '<span><i style="background:'+x.c+'"></i>'+x.name+'</span>';}).join("");
+    +scn.map(function(x){return '<span><i style="background:'+x.c+'"></i>'+escK(x.name)+'</span>';}).join("");
   var hxt=[];
   allRows.forEach(function(d,i){
     if(i===0||i===allRows.length-1||d.age%5===0) hxt.push({i:i,l:d.age+"歳"});
@@ -2349,10 +2418,10 @@ function renderHome(rows){
       fi>=0?{i:fi,v:fire.net,c:"#C9A227"}:null
     ].filter(Boolean)});
 
-  document.getElementById("fireAge").innerHTML=fire?(fire.age+'<small>歳 / '+fire.year+'年</small>'):'65歳までに届きません';
+  document.getElementById("fireAge").innerHTML=fire?(fire.age+'<small>歳 / '+fire.year+'年</small>'):'試算期間内は未達';
   document.getElementById("fireNote").textContent=fire
-    ? '純資産 '+man(fire.net)+'円が、必要資産 '+man(need)+'円に届きます。公務員の年金は手厚いので、実際はこれより早く降りられる可能性があります。'
-    : '積立を増やすか、リタイア後の生活費を下げると届きます。前提を触って線の動きを見てください。';
+    ? '純資産 '+man(fire.net)+'円が、必要資産 '+man(need)+'円に届きます。運用や支出の変化で時期は前後します。'
+    : '設定の収入・生活費・運用条件を変更して比較できます。';
 
   var nowNet=S("asset")-S("hBal")-S("cBal"),e=document.getElementById("s-now");
   e.textContent=man(nowNet)+"円";e.className="v num "+(nowNet>=0?"pos":"neg");
@@ -2360,7 +2429,7 @@ function renderHome(rows){
   document.getElementById("s-car").textContent=carY?carY.age+"歳":"—";
   document.getElementById("s-car-m").textContent=carY?carY.year+"年":"";
   document.getElementById("s-home").textContent=homeY?homeY.age+"歳":"—";
-  document.getElementById("s-home-m").textContent=homeY?homeY.year+"年":"66歳より先";
+  document.getElementById("s-home-m").textContent=homeY?homeY.year+"年":S("hBal")?"試算期間外":"残高なし・未入力";
 
   renderRecap(rows,need);
   var age=THIS_YEAR-S("birth");
@@ -2553,7 +2622,7 @@ function renderRecap(rows,need){
       if(m2) imp.push("暮らしの費用が毎月この水準だと、"+m2+(r2.age!==null?"（"+r2.age+"歳）":"")+"。");
     }
   }
-  if(imp.length) h+='<div class="rc-sec"><h3>見通しへの影響</h3><ul class="rc-list">'
+  if(imp.length&&S("incNow")&&S("living")) h+='<div class="rc-sec"><h3>見通しへの影響</h3><ul class="rc-list">'
     +imp.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul></div>';
 
   // 4. 次にやること
@@ -2561,7 +2630,7 @@ function renderRecap(rows,need){
   overs.forEach(function(o){
     if(o.k==="jcb") jcbOver=true;
     acts.push({p:90,t:o.n+"が上限を"+fmtMoney(o.over)+"円超えました。"
-      +(o.k==="jcb"?(DB.card&&DB.card[mk]?"内訳タブで中身を確認できます。":"内訳タブにカード明細を入れると、何に使ったか分かります。"):"")});
+      +(o.k==="jcb"?(DB.card&&DB.card[mk]?"家計タブで中身を確認できます。":"家計タブにカード明細を入れると、何に使ったか分かります。"):"")});
   });
   if(B>0&&liv>B){
     var ov=liv-B;
@@ -2569,25 +2638,25 @@ function renderRecap(rows,need){
       +fmtMoney(Math.ceil(ov/3))+"円ずつ上限より抑える計算です。"});
   }
   if(unc.n) acts.push({p:80,t:"振り分け先のない明細が"+fmtMoney(unc.n)+"件（"+fmtMoney(unc.a)+"円）、「その他」に入っています。"
-    +"記録タブで中身を見て、前提タブのルールに加えると次から自動で分かれます。"});
+    +"記録タブで中身を見て、設定タブのルールに加えると次から自動で分かれます。"});
   if(jcbDiff>=10000&&!jcbOver&&!(DB.card&&DB.card[mk]))
-    acts.push({p:70,t:"JCBが"+(base?base.l:"")+"より増えています。内訳タブにカード明細を入れると、何に使ったか分かります。"});
+    acts.push({p:70,t:"JCBが"+(base?base.l:"")+"より増えています。家計タブにカード明細を入れると、何に使ったか分かります。"});
   var ls=DB.snaps.length?DB.snaps[DB.snaps.length-1].date:null;
   if(!ls||ls<shiftMonth(mk,1)+"-01")
     acts.push({p:62,t:"資産タブで今の残高を保存すると、この月の結果が見通しの出発点に入ります。"});
-  if(bs.warn) acts.push({p:60,t:"記録の書き出しがまだです。前提タブから書き出してください。"});
-  if(B<=0) acts.push({p:50,t:"前提タブで月の上限を決めると、多いか少ないかを判断できます。"});
+  if(bs.warn) acts.push({p:60,t:"記録の書き出しがまだです。設定タブから書き出してください。"});
+  if(B<=0) acts.push({p:50,t:"設定タブで月の上限を決めると、多いか少ないかを判断できます。"});
   acts.sort(function(a,b){return b.p-a.p;});
   h+='<div class="rc-sec"><h3>次にやること</h3>'
     +(acts.length?'<ul class="rc-list">'+acts.slice(0,2).map(function(x){return '<li>'+x.t+'</li>';}).join("")+'</ul>'
       :'<p class="rc-none">特にありません。</p>')
     +'</div>';
   if(base) h+='<p class="footnote" style="padding-left:0;margin-top:10px;font-size:11.5px">'
-    +(base.l==="予定"?"予定＝前提タブの定例額":"平均＝それまでに記録した月の平均")+'。上限＝前提タブの「月の上限」。</p>';
+    +(base.l==="予定"?"予定＝設定タブの定例額":"平均＝それまでに記録した月の平均")+'。上限＝設定タブの「月の上限」。</p>';
   host.innerHTML=h;
 }
 
-/* 月の上限（前提タブ） */
+/* 月の上限（設定タブ） */
 function capItems(){
   var out=[],g="";
   ITEMS.forEach(function(f){if(f.g){g=f.g;return;}
@@ -2633,7 +2702,7 @@ var SCN_COLORS=["#B07A22","#6B5A8E","#2A7D9B"];
 function scnSummary(setup){
   var rows=withSetup(setup,function(){return project();});
   var need=withSetup(setup,needAsset);
-  var fire=null,home=null,ph=1;
+  var fire=null,home=null,ph=S("hBal");
   rows.forEach(function(d){
     if(!fire&&d.net>=need)fire=d;
     if(!home&&ph>0&&d.hBal<=0)home=d;
@@ -2650,7 +2719,7 @@ function renderScenarios(){
     } else {
       host.innerHTML=DB.scenarios.map(function(sc,i){
         return '<div class="scn"><span class="sw" style="background:'+SCN_COLORS[i%3]+'"></span>'
-          +'<span class="nm">'+sc.name+'</span>'
+          +'<span class="nm">'+escK(sc.name)+'</span>'
           +'<button class="btn ghost sm" data-load="'+i+'">呼び出す</button>'
           +'<button class="btn ghost sm" data-del2="'+i+'">削除</button></div>';
       }).join("");
@@ -2676,7 +2745,7 @@ function renderScenarios(){
     +'<th>前提</th><th>目標到達</th><th>60歳の純資産</th><th>住宅完済</th></tr></thead><tbody>';
   list.forEach(function(x){
     h+='<tr><td><span style="display:inline-block;width:18px;height:3px;border-radius:2px;background:'
-      +x.color+';margin-right:7px;vertical-align:3px"></span>'+x.name+'</td>'
+      +x.color+';margin-right:7px;vertical-align:3px"></span>'+escK(x.name)+'</td>'
       +'<td>'+(x.s.fire?x.s.fire.age+"歳":"届かず")+'</td>'
       +'<td class="'+(x.s.at60&&x.s.at60.net>=0?"pos":"neg")+'">'+(x.s.at60?man(x.s.at60.net)+"円":"—")+'</td>'
       +'<td>'+(x.s.home?x.s.home.age+"歳":"66歳より先")+'</td></tr>';
@@ -2877,14 +2946,14 @@ function renderPwaNote(){
   if(IS_APP && empty){
     el.innerHTML='<div class="banner draft"><b>ホーム画面のアプリは、Safariとは別の保存領域を使います。</b><br>'
       +'Safariで入力した内容は引き継がれません。'
-      +'Safariで開いて「前提」タブから書き出し、出てきた文字をコピーして、'
+      +'Safariで開いて「設定」タブから書き出し、出てきた文字をコピーして、'
       +'このアプリの「ファイルが使えないとき」に貼り付けてください。<br>'
       +'以後はどちらか一方だけで使うことをおすすめします。</div>';
   } else el.innerHTML="";
 }
 /* 何か入力されたら、最初の案内は消す */
 function hasData(){
-  if(doneKeys().length||DB.snaps.length||cardMonths().length) return true;
+  if(kKeys().length||DB.snaps.length||Object.keys(DB.deposits||{}).length) return true;
   var d=defaults();
   return Object.keys(d.setup).some(function(k){return Number(DB.setup[k])!==Number(d.setup[k]);})
       || Object.keys(d.assets).some(function(k){return Number(DB.assets[k])!==Number(d.assets[k]);});
@@ -2894,7 +2963,7 @@ function renderAll(){
   applyAuto();
   var rows=project();
   renderHome(rows); renderProj(rows); renderLedger(); renderAssets(); renderScenarios(); renderRules(); renderCard(); kPaint();renderPwaNote();
-  syncSetupInputs(); syncRecurring(); syncBudget();
+  syncSetupInputs(); syncRecurring(); syncBudget();uRefresh(rows);
 }
 
 /* ============ events ============ */
@@ -2905,16 +2974,19 @@ document.getElementById("tabs").addEventListener("click",function(e){
   document.getElementById("v-"+b.dataset.v).classList.add("on");
   if(b.dataset.v==="card"){if(kKeys().includes(curMonth)&&byId("mLabel").dataset.visited){selectedK=curMonth;cardView=curMonth;scopeK="all";renderCard()}delete byId("mLabel").dataset.visited;kPaint();byId("emptyNote").hidden=true;}
   if(b.dataset.v==="ledger"){byId("mLabel").dataset.visited="1";curMonth=selectedK;renderLedger()}
-  window.scrollTo(0,0);
+  if(b.dataset.v==="home")uFocus=DB.months[selectedK]?selectedK:"";
+  if(b.dataset.v==="proj")uYear=selectedK.slice(0,4);
+  uRefresh();window.scrollTo(0,0);
 });
 document.getElementById("mPrev").onclick=function(){curMonth=shiftMonth(curMonth,-1);renderAll();};
 document.getElementById("mNext").onclick=function(){curMonth=shiftMonth(curMonth,1);renderAll();};
 
 document.getElementById("snapSave").onclick=function(){
-  var d=document.getElementById("snapDate").value||NOW.toISOString().slice(0,10);
+  var d=document.getElementById("snapDate").value||uToday();
   var a=0,l=0,g="",items={};
   ASSETS.forEach(function(f){if(f.g){g=f.g;return;}
     var v=Number(DB.assets[f.k])||0;items[f.k]=v;if(g==="資産")a+=v;else l+=v;});
+  if(DB.snaps.some(s=>s.date===d)&&!confirm("同じ日付の資産の記録を置き換えますか？"))return;
   DB.snaps=DB.snaps.filter(function(s){return s.date!==d;});
   DB.snaps.push({date:d,items:items,asset:a,liab:l,net:a-l});
   DB.snaps.sort(function(x,y){return x.date<y.date?-1:1;});
@@ -2997,10 +3069,10 @@ document.getElementById("exp").onclick=function(){
   var txt=JSON.stringify(DB,null,2);
   var b=new Blob([txt],{type:"application/json"});
   var u=URL.createObjectURL(b),a=document.createElement("a");
-  a.href=u;a.download="kurashi-"+NOW.toISOString().slice(0,10)+".json";
+  a.href=u;a.download="kurashi-"+uToday()+".json";
   document.body.appendChild(a);a.click();a.remove();
   setTimeout(function(){URL.revokeObjectURL(u);},1000);
-  DB.lastExport=NOW.toISOString().slice(0,10);
+  DB.lastExport=uToday();
   DB.exportedRecs=doneKeys().length; save(); renderBackup();
   showExportText(txt);
   toast("書き出しました");
@@ -3009,7 +3081,7 @@ function loadJSON(text){
   var o=JSON.parse(text);
   if(!o||typeof o!=="object"||!o.setup)throw new Error("形式が違います");
   DB={plan:o.plan?kPlanValidate(o.plan):null,setup:o.setup||{},assets:o.assets||{},recurring:o.recurring||{},
-      months:o.months||{},snaps:Array.isArray(o.snaps)?o.snaps:[],auto:o.auto||{},
+      months:o.months||{},deposits:o.deposits&&typeof o.deposits==="object"?o.deposits:{},snaps:Array.isArray(o.snaps)?o.snaps:[],auto:o.auto||{},
       invFlags:o.invFlags||{},scenarios:Array.isArray(o.scenarios)?o.scenarios:[],
       rules:Array.isArray(o.rules)?o.rules:DEF_RULES.map(function(r){return {kw:r.kw,k:r.k};}),
       card:(o.card&&typeof o.card==="object")?o.card:{},
@@ -3035,7 +3107,7 @@ document.getElementById("impFile").onchange=function(e){
   var f=e.target.files&&e.target.files[0];if(!f)return;
   var r=new FileReader();
   r.onload=function(){
-    try{ loadJSON(r.result); toast("読み込みました"); }
+    try{ if(!confirm("このブラウザの家計・資産・設定をバックアップの内容で置き換えますか？")){byId("impFile").value="";return}loadJSON(r.result); toast("読み込みました"); }
     catch(err){ toast("読み込めませんでした。書き出したファイルを選んでください"); }
     e.target.value="";
   };
@@ -3044,7 +3116,7 @@ document.getElementById("impFile").onchange=function(e){
 document.getElementById("impTextBtn").onclick=function(){
   var t=(document.getElementById("impText").value||"").trim();
   if(!t){toast("貼り付けてから押してください");return;}
-  try{ loadJSON(t); toast("読み込みました"); }
+  try{ if(!confirm("このブラウザの家計・資産・設定をバックアップの内容で置き換えますか？")){byId("impFile").value="";return}loadJSON(t); toast("読み込みました"); }
   catch(err){ toast("読み込めませんでした。文字が途中で切れていないか確認してください"); }
 };
 document.getElementById("rst").onclick=function(){
@@ -3158,7 +3230,7 @@ function kReview(k,d,p){
    talks.push('スーパー・宅配とコストコで <b>'+moneyK(together)+'</b>'+(p&&p.value("コストコ")?'（前月比 '+sgnY(together-p.value("コストコ")-p.value("スーパー・宅配"))+'円）':'')+'。日用品を含む場合があります。');
  }
  if(d.bank&&d.rec.__part){
-   const prev=DB.months[shiftMonth(k,-1)]||{},todo=[['mort','住宅ローン'],['parking','駐車場'],['meiji','明治安田'],['ideco','確定拠出年金'],['orico','車ローン']].filter(([key])=>!d.v[key]).map(([key,title])=>[title,key==='orico'?carK(k):recVal(key,+k.slice(5))||prev[key]||0]).filter(x=>x[1]);
+   const todo=uUpcoming(k,d);
    let left=kSum(todo.map(x=>x[1]));
    if(left)talks.push(`<details><summary>これからの引落見込　${moneyK(left)}</summary>${todo.map(([t,a])=>line(t,moneyK(a))).join('')}定例額または前月の実績、車は設定額で試算。カードの変動分などは含みません。</details>`);
    if(d.rec.__balance){
@@ -3229,7 +3301,7 @@ function kPaint(){
    <p>費目をタップすると明細が開きます。${compare?'右下は前月比。':''}</p>
    ${regular.map(group).join('')||'支出はありません。'}
    ${saving.length?'<h4>支出に含めない積立など</h4>'+saving.map(group).join(''):''}
-   <p>お店の名前から仮分類。コストコはオリコから車の返済額を引いた推定です。${d.bank?'「記録」の貯蓄設定にかかわらず、ここでは保険料全額を支出に含めます。':''}</p>
+   <p>お店の名前から仮分類。コストコはオリコから車の返済額を引いた推定です。${d.bank?'家計・年表・月の見通しでは保険料全額を支出に含めます。':''}</p>
   </div>
  </div>`;
  byId('kDate').onchange=e=>kChoose(e.target.value);
@@ -3274,7 +3346,7 @@ byId('kRoot').onclick=e=>{
    case 'partial':{
      const rec=DB.months[selectedK];
      if(rec.__part&&!confirm('月末までの支払いがそろいましたか？ 確定すると見通しの集計に含めます。'))return;
-     rec.__part=!rec.__part;save();renderAll();break;
+     uToggle(rec);save();renderAll();break;
    }
  }
 };
@@ -3321,7 +3393,7 @@ function kBank(o,k){
  if(o.note)rec.__note=String(o.note).slice(0,300);
  if(o.balance){
    if(!Array.isArray(o.balance)||o.balance.length!==4||!o.balance.every(kNumber))kFail('残高の形式を確認してください。');
-   rec.__balance=o.balance;
+   rec.__balance=o.balance;if(Number.isInteger(o.day))rec.__balanceDay=o.day;
  }
  return rec;
 }
@@ -3344,7 +3416,7 @@ function kStage(files){
    if(!f.text.trim())kFail('ファイルを読み取れませんでした。');
    if(f.text.trim().startsWith('{')||/\.json$/i.test(f.name)){
      let pack=JSON.parse(f.text);
-     if(pack.format!=='kurashi-month-v1'||!pack.months)kFail('月別JSONを選んでください。全体の控えは「前提」から復元できます。');
+     if(pack.format!=='kurashi-month-v1'||!pack.months)kFail('月別JSONを選んでください。全体の控えは「設定」から復元できます。');
      if(pack.plan)plan=kPlanValidate(pack.plan);
      for(let [k,o] of Object.entries(pack.months)){
        if(o.bank)put(k,'bank',kBank(o,k));
@@ -3415,9 +3487,332 @@ byId('kSettings').ontoggle=()=>{if(byId('kSettings').open)kSettings()};
 byId("kCopy").onclick=async()=>{const el=byId("kPrompt");el.focus();el.select();try{await navigator.clipboard.writeText(el.value);toast("コピーしました")}catch(e){toast("選択した文字をコピーしてください")}};
 curMonth=kKeys().length?selectedK:curMonth;
 cardView=selectedK;
+
+/* 取り込んだ月の記録を各画面で共有 */
+const uAccounts=['給与口座','貯蓄口座','住宅口座','ハイブリッド'];
+const uColors=['#17796e','#43749b','#d39642','#9176a9'];
+const uToday=()=>mKey(NOW.getFullYear(),NOW.getMonth()+1)+'-'+String(NOW.getDate()).padStart(2,'0');
+const uBtn=(key,text,cls='k-jump')=>`<button type="button" class="${cls}" data-u="${key}">${text}</button>`;
+const uMenu=(key,title,desc='',val='')=>uBtn(key,`<span>${title}${desc?'<small>'+desc+'</small>':''}</span>${val}`,'u-menu');
+const uRow=(title,value,extra='')=>`<div class="u-row ${extra}"><span>${title}</span><b>${value}</b></div>`;
+const uBox=(title,body)=>`<div class="k-box">${title?'<h3>'+title+'</h3>':''}${body}</div>`;
+const uTop=(name,control='')=>`<div class="u-top"><h2>${name}</h2>${control}</div>`;
+const uCols=(a,b)=>`<div class="u-col"><div>${a}</div><div>${b}</div></div>`;
+const uHero=(label,num,note,pairs=[],extra='')=>`<div class="k-hero u-hero"><div class="k-label">${label}</div><div class="k-amount">${typeof num==='number'?yen(num)+'<small>円</small>':num}</div><div class="k-sub">${note}</div>${pairs.length?'<div class="k-metrics">'+pairs.map(([a,b])=>'<div><small>'+a+'</small><b>'+b+'</b></div>').join('')+'</div>':''}${extra}</div>`;
+const uTab=(id,labels)=>`<div class="u-tab" id="${id}">${labels.map((l,i)=>`<button data-index="${i}" aria-pressed="${i===0}">${l}</button>`).join('')}</div>`;
+const uSigned=n=>sgnY(n)+'円';
+const uStatus=d=>!d.bank?'銀行未登録':!d.rec.__done?'下書き':!d.partial?'確定':Number.isInteger(d.rec.__part)?d.rec.__part+'日まで':'暫定';
+const uSet=(id,html)=>{byId(id).innerHTML=html};
+const uGo=id=>{const el=byId(id);if(!el)return;for(let p=el;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;el.scrollIntoView({block:'start'})};
+const uSelect=(id,title,list,value,fmt)=>`<select aria-label="${title}" id="${id}">${list.map(k=>`<option value="${k}" ${k===value?'selected':''}>${fmt(k)}</option>`).join('')}</select>`;
+const uField=(id,title)=>`<label class="u-amt"><span>${title}</span><input type="text" inputmode="numeric" placeholder="0" id="${id}" autocomplete="off">円</label>`;
+const uParse=id=>{const s=byId(id).value.normalize('NFKC').replace(/[,\s]/g,'');return /^\d{0,12}$/.test(s)?Number(s):NaN};
+let uFocus='',uYear='',uAgeYear='',uAssetDate='',uLastLedger='',uScenario={};
+function uWrap(node,id,title){
+ const el=document.createElement('details');el.className='k-box u-sheet';el.id=id;
+ el.innerHTML='<summary>'+title+'</summary>';node.before(el);el.append(node);return el;
+}
+function uSplit(root,title,tab,id1,id2,labels){
+ const node=byId(root),old=[...node.children];
+ node.innerHTML=uTop(title,'<div id="'+tab+'Pick"></div>')+uTab(tab,labels)+'<div id="'+id1+'"></div><div id="'+id2+'" hidden></div>';
+ byId(id2).append(...old);
+}
+function uSwitch(id,index){
+ const group=byId(id);
+ group.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(index===i)));
+ if(id==='uFields')return uFilterLedger(index===0);
+ const first=group.nextElementSibling;first.hidden=index!==0;first.nextElementSibling.hidden=index!==1;
+ byId(id+'Pick').hidden=index!==0;
+ if(id==='uWhen')byId('uRecap').hidden=!!index||!doneKeys().length;
+}
+function uInit(){
+ byId('v-home').before(byId('v-card'));
+ uSplit('v-home','見通し','uWhen','uShort','uLong',['今月の着地','長期シミュレーション']);
+ const rc=byId('recapPanel');byId('v-home').append(rc);uWrap(rc,'uRecap','確定した月のふりかえり');
+ byId('uLong').insertAdjacentHTML('afterbegin','<div id="uLongIntro"></div>');
+ uSplit('v-proj','年表','uYearMode','uYears','uFuture',['月ごとの実績','これからの年表']);
+ byId('uFuture').insertAdjacentHTML('afterbegin','<div id="uFutureIntro"></div>');
+ uWrap(byId('projTable').closest('.panel'),'uTable','年ごとの詳細表を開く');
+ uWrap(byId('projChart').closest('.panel'),'uChart','資産と負債のグラフ');
+ uWrap(byId('projBars').closest('.panel'),'uAnnual','年間収支のグラフと実績比較');
+ byId('v-ledger').insertAdjacentHTML('afterbegin',uTop('月の記録',uBtn('files','＋ 取り込む','k-primary')));
+ byId('ledgerBanner').insertAdjacentHTML('beforebegin','<div id="uLedgerTop"></div>');
+ const csv=byId('csvPreview'),csvPanel=csv.closest('.panel');
+ csvPanel.before(csv);csvPanel.hidden=true;
+ const form=byId('ledgerForm'),panel=form.closest('.panel');
+ panel.prepend(byId('ledgerBanner'));
+ form.insertAdjacentHTML('beforebegin',uTab('uFields',['金額あり','すべての項目']));
+ const fold=uWrap(panel,'uRecord','金額を確認・修正する');
+ fold.after(uWrap(byId('coverage').closest('.panel'),'uCoverage','銀行CSVの取り込み履歴'));
+ uWrap(byId('bars').closest('.panel'),'uHistory','直近の収支グラフ');
+ const assets=byId('v-assets');assets.querySelector('.banner').remove();
+ assets.insertAdjacentHTML('afterbegin',uTop('資産',uBtn('balance','残高を更新','k-primary'))+'<div id="uDeposits"></div>');
+ uWrap(byId('assetForm').closest('.panel'),'uAssetEdit','預金・証券・ローンをまとめて記録');
+ uWrap(byId('snapTable').closest('.panel'),'uSnaps','純資産の履歴とグラフ');
+ const setup=byId('v-setup'),[base,budget,rules,scenario,regular,backup]=[...setup.children].filter(n=>n.classList.contains('panel'));
+ setup.innerHTML=uTop('設定',uBtn('backup','バックアップ ›'))+'<div id="uOverview"></div>';
+ setup.append(budget,regular,rules,base,scenario,backup);
+ uWrap(budget,'uBudget','月の上限');uWrap(regular,'uRegular','毎月の定例額・貯蓄の扱い');
+ const nested=regular.querySelector('details');nested.querySelector('summary').remove();nested.replaceWith(...nested.children);
+ uWrap(rules,'uRules','銀行CSVの名義・振り分け');
+ base.querySelector('.footnote').innerHTML='<li>生年・金利・運用利回りなどの初期値は仮の値です。条件を変更すると、見通しと年表の試算が変わります。</li>';
+ base.querySelector('h2').insertAdjacentHTML('afterend','<input type="search" id="uSearch" placeholder="設定を探す（例　金利、教育費）" aria-label="長期の条件を検索"><p id="uSearchMsg" hidden>該当する条件がありません。</p>');
+ byId('uSearch').oninput=uSearch;
+ uWrap(base,'uBase','長期の条件・ローン・教育費');
+ uWrap(scenario,'uScenarios','長期の条件を保存して比較');
+ uWrap(backup,'uBackup','バックアップ・復元・初期化');
+}
+function uGroups(){
+ const host=byId('setupForm');let group;
+ byId('uSearch').value='';byId('uSearchMsg').hidden=true;
+ for(const node of [...host.children]){
+   if(node.matches('.group-title')){
+     group=document.createElement('details');group.className='u-fold';
+     group.innerHTML='<summary>'+node.firstElementChild.textContent+'</summary>';host.append(group);
+     if(node.querySelector('label'))group.append(node.querySelector('label'));node.remove();
+   }else if(group)group.append(node);
+ }
+}
+function uSearch(){
+ const q=byId('uSearch').value.trim().normalize('NFKC');
+ let found=0;
+ for(const node of byId('setupForm').children){
+   const all=node.firstChild.textContent.includes(q);
+   const fields=[...node.querySelectorAll('.field')];
+   fields.forEach(f=>f.hidden=!all&&!f.textContent.normalize('NFKC').includes(q));
+   node.hidden=fields.every(f=>f.hidden);node.open=!!q&&!node.hidden;if(!node.hidden)found++;
+ }
+ byId('uSearchMsg').hidden=!!found;
+}
+function uUpcoming(k,d){
+ if(!d.partial)return [];
+ const prev=DB.months[shiftMonth(k,-1)]||{};
+ return [['mort','住宅ローン'],['parking','駐車場'],['meiji','明治安田'],['ideco','確定拠出年金'],['orico','車ローン']].filter(([key])=>!d.v[key]).map(([key,title])=>[title,key==='orico'?carK(k):recVal(key,+k.slice(5))||prev[key]||0]).filter(x=>x[1]>0);
+}
+function uBalances(){
+ const map=new Map(),valid=a=>Array.isArray(a)&&a.length===4&&a.every(kNumber);
+ for(const [k,r] of Object.entries(DB.months)){
+   if(!kMonth(k)||!valid(r.__balance))continue;
+   const day=r.__balanceDay||r.__part;
+   const date=Number.isInteger(day)&&day>0&&day<=31?k+'-'+String(day).padStart(2,'0'):k;
+   map.set(date,{date,items:r.__balance,from:'明細'});
+ }
+ for(const [date,items] of Object.entries(DB.deposits||{})){
+   if(/^\d{4}-\d{2}-\d{2}$/.test(date)&&valid(items))map.set(date,{date,items,from:'手入力'});
+ }
+ return [...map.values()].sort((x,y)=>y.date.localeCompare(x.date)).map(o=>({...o,total:kSum(o.items)}));
+}
+function uToggle(r){
+ if(Number.isInteger(r.__part)){r.__lastDay=r.__part;if(r.__balance&&!r.__balanceDay)r.__balanceDay=r.__part}
+ r.__part=r.__part?false:(r.__lastDay||true);
+}
+
+
+function uForecast(){
+ const keys=kKeys().filter(k=>DB.months[k]?.__done);
+ if(!keys.includes(uFocus))uFocus=keys.at(-1)||'';
+ const k=uFocus;
+ uSet('uWhenPick',k?uSelect('uFocus','見通しの対象月',keys.reverse(),k,mLabelOf):'');
+ if(!k){uSet('uShort',uHero('今月の着地','—','銀行の記録を入れると、引落予定と口座残高を一緒に確認できます。',[],uBtn('record','記録を開く','k-primary')));return}
+ const d=kEntries(k,'all'),todo=uUpcoming(k,d),balance=uBalances().find(o=>o.date.startsWith(k));
+ const has=!!balance,source=has?balance.date.replaceAll('-','/')+'の4口座合計':'収入から貯蓄・投資を含む出金を引いた額';
+ const starting=has?balance.total:d.income-d.paid;
+ const label=has?(d.partial?'引き落とし後の預金見込':'4口座の記録残高'):(d.partial?'引き落とし後の収支見込':'この月の収支');
+ const unknown=[!d.v.jcb?'JCB':'',!d.v.smbc?'三井住友カード':'',!d.v.orico?'オリコの買い物分':''].filter(Boolean);
+ const note=`<p>前月または定例額から推定。車は設定した返済額を使います。${unknown.length?unknown.join('・')+'など、':''}金額が未定の支払いは含みません。</p>`;
+ const state=uScenario[k]||(uScenario[k]={skip:[]});
+ const list=todo.map(([l,n],i)=>`<label class="u-row"><span><input type="checkbox" data-est="${i}" ${state.skip.includes(l)?'':'checked'}>${l}</span><b>${moneyK(n)}</b></label>`).join('');
+ const adjust=d.partial?uBox('ほかの支払いも入れてみる',`<p>未確定のカード代などを足して試算できます。記録には残りません。</p>${uField('uExtra','追加の支払い')}${uField('uPlus','追加の入金')}<div class="u-row u-result"><span>試算後の${has?'預金':'収支'}</span><b id="uResult" aria-live="polite"></b></div>`):'';
+ let left=d.partial?uBox('これからの引き落とし',(list?'<p>残高に反映済みのものはチェックを外してください。</p>'+list:'<p>推定できる引き落としはありません。</p>')+note+uMenu('record-'+k,'記録を確認する',mLabelOf(k))):
+   uBox('この月のお金の動き',uRow('収入',moneyK(d.income))+uRow('支出',moneyK(d.spend))+uRow('貯蓄・投資',moneyK(d.invest))+uRow('収支',uSigned(d.income-d.paid),'u-result')+uMenu('month-'+k,'家計で内訳を見る'));
+ if(has)left+=uBox('',uMenu('assets','4口座の内訳',balance.date,moneyK(balance.total))+'<p>預金合計での試算です。引き落としに足りるかは口座ごとにご確認ください。</p>');
+ else left+=uBox('',uMenu('balance','口座残高を登録する','預金を起点に見通しを計算できます'));
+ const recent=doneKeys().filter(m=>m<=k).slice(-3).map(m=>kEntries(m,'all'));
+ const trend=recent.length?uBox('確定月の平均',`<p>この月までの直近${recent.length}か月。賞与を含み、暫定月は除きます。</p>`+[['収入',o=>o.income],['支出',o=>o.spend],['貯蓄・投資',o=>o.invest],['収支',o=>o.income-o.paid]].map(([t,f])=>uRow(t,moneyK(Math.round(kSum(recent.map(f))/recent.length)))).join('')+uMenu('year-'+k.slice(0,4),'年表で月ごとに比較する')):'';
+ uSet('uShort','<div id="uExpected"></div>'+uCols(left,adjust+trend));
+ byId('uFocus').onchange=e=>{uFocus=e.target.value;uForecast()};
+ const calc=()=>{
+   const charges=kSum(todo.map(([l,n])=>state.skip.includes(l)?0:n)),base=starting-charges;
+   uSet('uExpected',uHero(`${label}<span>${uStatus(d)}</span>`,base,source+(charges?'から選択した引落予定を差し引いた額':'')+'。',[[has?'預金合計':'記録した収支',yen(starting)],['引落予定',yen(charges)]]));
+   if(d.partial){const n=base-uParse('uExtra')+uParse('uPlus');byId('uResult').textContent=isFinite(n)?moneyK(n):'数字を入力してください'}
+ };
+ if(d.partial){
+   for(const id of ['uExtra','uPlus']){const f=byId(id);f.value=state[id]||'';f.oninput=()=>{state[id]=f.value;calc()}}
+   byId('uShort').querySelectorAll('[data-est]').forEach(el=>el.onchange=()=>{state.skip=todo.filter((_,i)=>!byId('uShort').querySelector('[data-est="'+i+'"]').checked).map(t=>t[0]);calc()});
+ }
+ calc();
+}
+function uFilterLedger(filled){
+ let group,count;
+ const finish=()=>{if(group)group.hidden=!count};
+ for(const el of byId('ledgerForm').children){
+   if(el.matches('.group-title')){finish();group=el;count=0;continue}
+   const input=el.querySelector('input');el.hidden=filled&&!parseNum(input.value)&&document.activeElement!==input;
+   if(!el.hidden)count++;
+ }
+ finish();
+}
+function uLedger(){
+ const strip=byId('mStrip'),cur=strip.querySelector('.cur');if(cur)strip.scrollLeft=cur.offsetLeft-(strip.clientWidth-cur.offsetWidth)/2;
+ const k=curMonth,d=kEntries(k,'all'),card=d.card,ok=d.bank&&d.rec.__done;
+ const check=(d.cats['未分類']||[]).length+(d.cats['要確認']||[]).length;
+ const list=uRow('銀行の入出金',`<em class="${ok&&!d.partial?'':'wait'}">${uStatus(d)}</em>`)+
+ uRow('JCB明細'+(card?' ・ '+card.cnt+'件':''),`<em class="${card&&ok&&!d.mismatch?'':'wait'}">${!card?'未登録':!ok?'銀行待ち':d.mismatch?'金額に差あり':'引落額と一致'}</em>`)+
+ (d.mismatch?`<p>銀行 ${moneyK(d.v.jcb)} ／ JCB ${moneyK(card.total)}。銀行の金額だけを集計中です。</p>`:'')+
+ (check?uMenu('check','用途を確認',moneyK(d.value('未分類')+d.value('要確認')),`<em class="wait">${check}件</em>`):d.details?uRow('用途の確認','<em>確認待ちなし</em>'):'');
+ const head=ok?uHero('記録した収支'+uBtn('confirm',d.partial?'月を確定':'暫定に戻す',''),d.income-d.paid,'収入から支出と貯蓄・投資を引いた額',[['収入',yen(d.income)],['支出',yen(d.spend)],['貯蓄・投資',yen(d.invest)]]):
+ uHero(card?'JCBの請求額':'銀行の記録',card?card.total:'未登録',card?'銀行の引落額と照合すると、月の収支が分かります。':'銀行CSVや月別JSONを取り込めます。金額だけの手入力もできます。',[],uBtn('edit','金額を入力する','k-primary'));
+ uSet('uLedgerTop',`<div class="u-col">${head}${uBox('',list+'<div class="u-actions">'+uBtn('csv','銀行CSV')+uBtn('files','JCB・月別JSON')+uBtn('help','スクショの使い方')+'</div>')}</div>`);
+ if(uLastLedger!==k){
+   uLastLedger=k;byId('uRecord').open=false;uSwitch('uFields',ok&&d.rows.length?0:1);
+ }else uFilterLedger(byId('uFields').firstChild.getAttribute('aria-pressed')==='true');
+ byId('uRecord').firstChild.textContent=ok?'金額を確認・修正する':'金額を入力する';
+}
+
+
+function uYears(){
+ const all=kKeys(),years=[...new Set(all.map(x=>x.slice(0,4)))].reverse();
+ if(!years.length){uSet('uYearModePick','');uSet('uYears',uHero('年間収支','—','家計を登録すると、月ごとの収支をここで比較できます。',[],uBtn('files','明細を取り込む','k-primary')));return}
+ if(!years.includes(uYear))uYear=years[0];
+ const group=all.filter(k=>k.startsWith(uYear)).map(k=>({k,...kEntries(k,'all')}));
+ const list=group.filter(d=>d.rec?.__done&&!d.partial),rest=group.filter(d=>!list.includes(d));
+ const total=field=>kSum(list.map(d=>d[field]));
+ uSet('uYearModePick',uSelect('uYear','表示する年',years,uYear,y=>y+'年'));
+ const inc=total('income'),sp=total('spend'),inv=total('invest'),diff=inc-sp-inv;
+ const hero=uHero(`${uYear}年の収支 <span>確定 ${list.length}か月</span>`,list.length?diff:'—',list.length?'確定した月の合計です。暫定月とカードだけの月は除きます。':'確定した月がまだありません。',list.length?[['収入',yen(inc)],['支出',yen(sp)],['貯蓄・投資',yen(inv)]]:[]);
+ const scale=Math.max(1,...list.flatMap(d=>[d.income,d.paid]));
+ const chart=list.length?uBox('月ごとの収支',`<p><i class="u-dot" style="background:#188171"></i>収入　<i class="u-dot" style="background:#7294af"></i>出金（貯蓄・投資込み）</p>${list.map(d=>uBtn('month-'+d.k,`<strong>${+d.k.slice(5)}月</strong><span class="u-bars"><i style="width:${Math.max(0,d.income)/scale*100}%;background:#188171"></i><i style="width:${Math.max(0,d.paid)/scale*100}%;background:#7294af"></i></span><b class="${d.income<d.paid?'u-warn':'u-good'}">${uSigned(d.income-d.paid)}</b><span>›</span>`,'u-year')).join('')}<p>月を選ぶと、家計の内訳を開きます。</p>`):'';
+ const pending=rest.length?uBox('集計前の月',rest.map(d=>uMenu('record-'+d.k,+d.k.slice(5)+'月',d.bank?'収支 '+uSigned(d.income-d.paid):'JCBのみ',`<em class="wait">${uStatus(d)}</em>`)).join('')):'';
+ const cats=Object.create(null);
+ for(const d of list)for(const row of d.rows)if(!d.savings.includes(row.c))cats[row.c]=(cats[row.c]||0)+row.a;
+ const order=Object.entries(cats).sort((a,b)=>b[1]-a[1]).filter(x=>x[1]>0);
+ const bars=order.length?uBox('支出の多い費目','<p>確定月の合計 ・ 貯蓄と投資を除く</p>'+order.slice(0,5).map(([name,n])=>`<div class="u-row"><span style="flex:1">${escK(name)}<i class="k-track"><i style="width:${n/order[0][1]*100}%;background:#388d80"></i></i></span><b>${moneyK(n)}</b></div>`).join('')):'';
+ uSet('uYears',hero+uCols(chart+pending,bars));
+ byId('uYear').onchange=e=>{uYear=e.target.value;uYears()};
+}
+function uLongTerm(rows){
+ const ready=S('incNow')>0&&S('living')>0&&S('birth')>0&&S('birth')<=THIS_YEAR;
+ const intro=ready?uBox('',uMenu('base','試算の条件を変更',`手取り年収 ${moneyK(S('incNow'))} ・ 生活費 ${moneyK(S('living'))}／年`)+'<p>年齢・運用利回り・ローン残高もご確認ください。未入力の費用は0円で計算します。金融資産は0円が下限です。</p>'):
+ uBox('長期の試算を始める','<p>生年を確認し、手取り年収と年間の生活費を設定してください。月の実績は条件の入力前から見られます。</p>'+[['birth','生まれた年'],['incNow','手取り年収'],['living','年間の生活費']].map(([key,n])=>uMenu('set-'+key,n,'',S(key)?(key==='birth'?escK(S(key))+'年':moneyK(S(key))):'<em class="wait">未入力</em>')).join('')+uBtn('base','長期の条件を開く','k-primary'));
+ for(const id of ['uLong','uFuture'])for(const el of byId(id).children)if(!el.id.endsWith('Intro'))el.hidden=!ready;
+ uSet('uLongIntro',intro);
+ if(!ready){uSet('uFutureIntro',intro);return}
+ const events=[];
+ let prev={hBal:S('hBal'),cBal:S('cBal')};
+ rows.forEach((r,i)=>{
+   const labels=[];
+   if(prev.hBal>0&&!r.hBal)labels.push('住宅ローン完済');
+   if(prev.cBal>0&&!r.cBal)labels.push('車ローン完済');
+   if(r.age===S('retAge'))labels.push('退職予定');
+   if(r.year===S('incYear')&&S('incDelta'))labels.push('収入の変化');
+   if(i&&prev.edu!==r.edu)labels.push('教育費の変化');
+   if(labels.length)events.push(uMenu('future-'+i,r.year+'年 ・ '+r.age+'歳',labels.join('、')));
+   prev=r;
+ });
+ const index=Math.max(0,rows.findIndex(d=>d.year===uAgeYear));
+ uSet('uFutureIntro','<div id="uFutureCard"></div>'+uBox('年を動かして比べる',`<input id="uSlide" aria-label="試算年" type="range" min="0" max="${rows.length-1}" value="${index}"><div class="k-flex"><span class="u-dim">${rows[0].year}年</span><span class="u-dim">${rows.at(-1).year}年</span></div><div id="uLife"></div>`)+(events.length?uBox('転機となる年',events.join('')):'')+intro);
+ const slide=byId('uSlide');
+ slide.oninput=()=>{
+   const d=rows[+slide.value];uAgeYear=d.year;
+   uSet('uFutureCard',uHero(`${d.year}年 ・ ${d.age}歳 <span>純資産の試算</span>`,d.net,'年末の金融資産から住宅・車ローンの残高を引いた額',[['金融資産',yen(d.asset)],['ローン残高',yen(d.debt)]]));
+   uSet('uLife',uRow('年間収入',moneyK(d.income))+uRow('生活費・予備費',moneyK(d.live))+uRow('教育費',moneyK(d.edu))+uRow('住宅・車の返済',moneyK(d.hPay+d.cPay))+uRow('年間収支',uSigned(d.diff),'u-result'));
+ };
+ slide.oninput();
+}
+function uAssets(){
+ const history=uBalances(),o=history.find(r=>r.date===uAssetDate)||history[0];
+ const stamp=s=>s.replaceAll('-','/');
+ const sel=history.length>1?uSelect('uDate','預金の記録日',history.map(h=>h.date),o.date,stamp):'';
+ const prev=history[history.indexOf(o)+1],last=DB.snaps.at(-1);
+ const deposit=o?uHero(`4口座の預金 <span>${stamp(o.date)} ・ ${o.from}</span>`,o.total,prev?stamp(prev.date)+'から '+uSigned(o.total-prev.total):'証券・保険やローンを含まない預金の合計です。')+uBox('',uTop('口座別の残高',sel)+
+   `<div class="u-seg">${o.items.map((n,i)=>n?`<span style="background:${uColors[i]};flex:${n};min-width:3px"></span>`:'').join('')}</div>`+
+   o.items.map((n,i)=>uRow(`<i class="u-dot" style="background:${uColors[i]}"></i>${uAccounts[i]}`,moneyK(n))).join('')+
+   '<div class="u-actions">'+uBtn('transfer','預金欄に反映','k-primary u-muted')+uBtn('balance','残高を更新')+'</div><p>「預金欄に反映」で下の記録用フォームに合計額をコピーできます。</p>'):
+   uHero('4口座の預金','—','口座ごとに残高を入れると、預金の内訳と前回からの増減を確認できます。',[],uBtn('balance','残高を入力する','k-primary'));
+ const net=last?uBox('保存した純資産',`<p>${escK(last.date)} 時点 ・ 自宅を除く</p>`+uRow('資産',moneyK(last.asset))+uRow('負債',moneyK(last.liab))+uRow('純資産',moneyK(last.net),'u-result')+uMenu('snaps','履歴を見る')):uBox('純資産を把握する','<p>預金・証券・保険とローン残高をまとめて保存すると、純資産の変化を追えます。</p>'+uMenu('editAsset','資産と負債を記録する'));
+ const form=`<div id="uBalanceForm" class="k-box" hidden><h3>4口座の残高を記録</h3><p>変わった口座だけ直せます。残高の更新で家計の収入や支出は増えません。</p><label>記録日<input type="date" id="uSaveDate" value="${uToday()}" max="${uToday()}"></label>${uAccounts.map((n,i)=>uField('uBalance'+i,n)).join('')}<div class="u-actions">${uBtn('saveBalances','残高を保存','k-primary')}${uBtn('cancelBalances','閉じる')}</div></div>`;
+ uSet('uDeposits',form+uCols(deposit,net+(o?.from==='手入力'?uBox('この記録の管理',uMenu('adjust','この日の残高を修正',stamp(o.date))+uBtn('removeBalance','この日の手入力分を削除')):'')));
+ if(byId('uDate'))byId('uDate').onchange=e=>{uAssetDate=e.target.value;uAssets()};
+ byId('uDeposits').dataset.date=o?.date||'';
+}
+function uCurrentBalance(){return uBalances().find(o=>o.date===byId('uDeposits').dataset.date)}
+function uEditBalance(modify){
+ const o=modify?uCurrentBalance():uBalances()[0];
+ byId('uBalanceForm').hidden=false;byId('uSaveDate').value=modify&&o?o.date:uToday();
+ for(let i=0;i<4;i++)byId('uBalance'+i).value=o?o.items[i]:'';
+ uGo('uBalanceForm');
+}
+function uSaveBalances(){
+ const date=byId('uSaveDate').value,items=uAccounts.map((_,i)=>uParse('uBalance'+i));
+ if(!date||date>uToday()||!kMonth(date.slice(0,7)))return toast('記録日を確認してください');
+ if(!items.every(kNumber)||items.some((_,i)=>!byId('uBalance'+i).value.trim()))return toast('4口座に金額を入れてください。残高なしは0円です。');
+ if(uBalances().some(o=>o.date===date)&&!confirm('同じ日の預金残高があります。入力した金額を優先しますか？'))return;
+ DB.deposits={...DB.deposits,[date]:items};uAssetDate=date;save();uAssets();window.scrollTo(0,0);toast('預金残高を保存しました');
+}
+
+
+function uOverview(){
+ const p=planK(),count=doneKeys().length,part=Object.values(DB.months).filter(r=>r.__part).length;
+ const last=DB.lastExport;
+ const plan=[p.food?'外食 '+moneyK(p.food):'',p.store?'コンビニ '+moneyK(p.store):''].filter(Boolean).join(' ／ ');
+ uSet('uOverview',uHero('このブラウザの記録',`${count}<small>か月確定</small>`,`暫定 ${part}か月　・　JCB ${cardMonths().length}か月　・　預金 ${uBalances().length}件`,[],uBtn('export','控えを書き出す','k-primary'))+
+ uBox('よく使う設定',uMenu('plan','外食・コンビニの目標と車の返済',plan||'月の目標やカードの内訳を設定')+
+ uMenu('base','長期の条件を見直す',S('living')&&S('incNow')?'手取り年収と生活費を設定済み':'生年・手取り年収・年間の生活費から始めます')+uMenu('backup','データを移す・復元する',last?'前回の書き出し '+escK(last):'記録はこの端末のブラウザ内に保存されます')));
+}
+function uRefresh(rows){
+ const v=document.querySelector('section.view.on').id;
+ if(v==='v-home'||v==='v-proj'){
+   if(v==='v-home')uForecast();else uYears();
+   uLongTerm(rows||project());
+   byId('uRecap').hidden=!doneKeys().length||!byId('uLong').hidden;
+ }
+ if(v==='v-assets')uAssets();
+ if(v==='v-setup')uOverview();
+}
+document.addEventListener('click',event=>{
+ const tab=event.target.closest('.u-tab button');
+ if(tab){uSwitch(tab.parentElement.id,+tab.dataset.index);return}
+ const b=event.target.closest('[data-u]');if(!b)return;
+ const action=b.dataset.u,tail=action.slice(action.indexOf('-')+1);
+ if(action.startsWith('set-')){kGoto('setup');byId('uSearch').value='';uSearch();uGo('st-'+tail);return}
+ if(action.startsWith('future-')){const slide=byId('uSlide');slide.value=tail;slide.oninput();uGo('uFutureCard');return}
+ if(action.startsWith('year-')){kGoto('proj');uYear=tail;uYears();uSwitch('uYearMode',0);return}
+ if(action.startsWith('record-')){selectedK=curMonth=tail;kGoto('ledger');return}
+ if(action.startsWith('month-')){kGoto('card');scopeK='all';kChoose(tail);return}
+ switch(action){
+ case 'plan': kGoto('card');uGo('kSettings');break;
+ case 'base': kGoto('setup');byId('uSearch').value='';uSearch();uGo('uBase');break;
+ case 'backup':uGo('uBackup');break;
+ case 'export':uGo('uBackup');byId('exp').click();uOverview();break;
+ case 'record':kGoto('ledger');break;
+ case 'edit':uSwitch('uFields',1);uGo('uRecord');break;
+ case 'csv':byId('csvFile').click();break;
+ case 'files':kGoto('card');byId('kFiles').click();break;
+ case 'help':kGoto('card');uGo('kHelp');break;
+ case 'check':{const k=curMonth;kGoto('card');scopeK='all';kChoose(k);kOpenCheck();break}
+ case 'confirm':{const r=DB.months[curMonth];if(!r)return;
+   if(r.__part&&!confirm('月末までの入出金を確認しましたか？ 確定すると年表と平均に含めます。'))return;
+   uToggle(r);selectedK=curMonth;save();renderAll();toast(r.__part?'暫定に戻しました':'この月を確定しました');break}
+ case 'assets':uAssetDate=uBalances().find(o=>o.date.startsWith(uFocus))?.date||'';kGoto('assets');break;
+ case 'editAsset':uGo('uAssetEdit');break;
+ case 'snaps':uGo('uSnaps');break;
+ case 'balance':if(!byId('v-assets').classList.contains('on'))kGoto('assets');uEditBalance(false);break;
+ case 'adjust':uEditBalance(true);break;
+ case 'cancelBalances':byId('uBalanceForm').hidden=true;break;
+ case 'saveBalances':uSaveBalances();break;
+ case 'removeBalance':{let o=uCurrentBalance();if(o?.from==='手入力'&&confirm(o.date+'の手入力の残高を削除しますか？')){delete DB.deposits[o.date];uAssetDate='';save();uAssets()}break}
+ case 'transfer':{const o=uCurrentBalance();if(!o)break;
+   if(+DB.assets.aBank&&+DB.assets.aBank!==o.total&&!confirm('記録用フォームの銀行預金を '+moneyK(o.total)+' に置き換えますか？ 保存済みの履歴は変わりません。'))return;
+   DB.assets.aBank=o.total;if(o.date.length===10)byId('snapDate').value=o.date;
+   save();renderAssets();uGo('uAssetEdit');toast('預金欄に反映しました。ほかの残高も確認して保存してください');break}
+ }
+});
+uInit();
+
+
 /* ============ boot ============ */
 function boot(){
-  buildSetup();buildRecurring();buildBudget();buildLedger();buildAssets();renderAll();
+  uLastLedger=uFocus=uYear=uAssetDate="";uScenario={};buildSetup();uGroups();buildRecurring();buildBudget();buildLedger();buildAssets();renderAll();
   ["horizon","bars","projChart","projBars","snapChart"].forEach(function(id){
     chartTip(document.getElementById(id));
   });

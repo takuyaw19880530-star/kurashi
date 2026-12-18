@@ -564,12 +564,25 @@ section.view .k-box[open]>summary:after{transform:rotate(90deg)}
 }
 @media(max-width:370px){main{padding-left:10px;padding-right:10px}.period button{width:28px}.u-top .period select{font-size:13px}.u-tab button{font-size:12px}.u-amt span{font-size:12px}#balanceBox .u-amt{gap:4px}}
 
+ .caseBar,.ageKeys{display:flex;gap:5px;margin:10px 0;flex-wrap:wrap}
+.caseBar button,.ageKeys button{flex:1;min-width:43px;min-height:40px;border:1px solid #d9e5e2;border-radius:12px;color:#11675d;background:white;font:600 14px var(--gothic);padding:5px}
+.caseBar button[aria-pressed=true]{background:#126b60;color:white}
+.caseInfo{font-size:12px;color:#425761;text-align:center;margin:6px 0 14px}
+.checks summary{color:#905206}
+#uLife h3{margin-top:24px}
+#uLife details summary,#uLongIntro details summary,#uFutureIntro details summary{cursor:pointer;font-size:14px;padding:8px 0}
+#uFutureCard{scroll-margin-top:85px}
+#uFutureIntro .u-menu,#uLongIntro .u-menu{flex-wrap:wrap;overflow-wrap:anywhere}
+#uFutureIntro .u-menu span,#uLongIntro .u-menu span{min-width:125px}
+#uLife .u-row{flex-wrap:wrap}
+#uLife .u-row b{margin-left:auto}
+#uFutureIntro .k-amount{font-size:clamp(22px,6.3vw,36px)}
 </style>
 </head>
 <body>
 
 <header class="top">
-  <div><h1>暮らしの見通し</h1><p id="subhead">家計の記録と、65歳までのリタイア計画</p></div>
+  <div><h1>暮らしの見通し</h1><p id="subhead">家計の記録と、90歳までのリタイア計画</p></div>
   <nav class="tabs" role="tablist" id="tabs">
     <button role="tab" data-v="card" aria-selected="true"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg><span>家計</span></button>
     <button role="tab" data-v="home" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M3 16l5-6 4 3 4-6 5 5"/><path d="M3 20h18"/></svg><span>見通し</span></button>
@@ -605,7 +618,7 @@ section.view .k-box[open]>summary:after{transform:rotate(90deg)}
     </div>
     <div class="panel">
       <h2>純資産の推移</h2>
-      <p class="sub">金融資産からローン残高を引いた額。金色の線は、生活費と予備費の合計の85%を設定した取り崩し率で割った目標額です。</p>
+      <p class="sub">金融資産から負債と累積不足額を引いた額。金色の線は、生活費と予備費の合計の85%を設定した取り崩し率で割った目標額です。</p>
       <div class="chartwrap"><svg class="chart" id="horizon" viewBox="0 0 720 240" preserveAspectRatio="xMidYMid meet" role="img" aria-label="純資産の推移"></svg></div>
       <div class="legend" id="horizonLegend">
         <span><i style="background:#1B2A41"></i>純資産</span>
@@ -713,7 +726,7 @@ section.view .k-box[open]>summary:after{transform:rotate(90deg)}
       <div class="chartwrap"><svg class="chart" id="projChart" viewBox="0 0 720 260" preserveAspectRatio="xMidYMid meet" role="img" aria-label="資産と負債の推移"></svg></div>
       <div class="legend">
         <span><i style="background:#2F7A6B"></i>金融資産</span>
-        <span><i style="background:#9E4438"></i>ローン残高</span>
+        <span><i style="background:#9E4438"></i>負債</span>
         <span><i style="background:#1B2A41"></i>純資産</span>
         <span><i style="background:#C9A227"></i>必要資産</span>
       </div>
@@ -734,10 +747,10 @@ section.view .k-box[open]>summary:after{transform:rotate(90deg)}
       <p class="sub">単位は万円。</p>
       <div class="tablewrap"><table class="wide" id="projTable"></table></div>
       <ul class="footnote">
-        <li>純資産＝金融資産 −住宅ローン残 −車ローン残。自宅の価値は含みません。</li>
+        <li>純資産＝金融資産 −ローンなどの負債 −累積不足額。自宅の価値は含みません。</li>
         <li>実績の年は記録した月の合計。純資産は純資産の記録があればその値。</li>
-        <li>退職金は受取年齢の行に入り、翌年から収入なしとして計算。</li>
-        <li>ローン残高は年1回複利の概算のため、実際よりわずかに多めに出ます。</li>
+        <li>退職年の翌年から給与は0円。年金は設定した年齢から加算。</li>
+        <li>ローンは年額を12等分し、月ごとに利息と返済を計算。</li>
       </ul>
     </div>
   </section>
@@ -949,20 +962,52 @@ var SETUP=[
  {k:"hRevY",n:"返済額が見直される年", v:2030, u:"年", h:"変動金利の5年ルールなど"},
  {k:"hPay2",n:"見直し後の年間返済額", v:0, u:"円", h:"見直し時の残高と金利で再計算された額。改定通知が来たら実額に直す"},
  {k:"hEx",  n:"追加の繰上返済（年額）", v:0, u:"円", h:"追加で返済する予定額"},
- {k:"hDed", n:"住宅ローン控除の年額（上限）", v:0, u:"円", h:"年末残高の0.7%。年末調整や確定申告の還付額に合わせてください"},
+ {k:"hDed", n:"住宅ローン控除の追加手取り", v:0, u:"円", h:"年収に含めた分は除外。残高がある年末に設定額を加算。"},
  {k:"hDedEnd",n:"控除が終わる年", v:2035, u:"年", h:"入居年から13年間など"},
 
  {g:"車のローン", auto:"cbal"},
  {k:"cBal", n:"残高", v:0, u:"円"},
  {k:"cRate",n:"金利", v:2.0, u:"%", pct:true},
- {k:"cPay", n:"年間返済額", v:0, u:"円", h:"契約上の額。引落にカード利用分が混ざる場合は注意"},
+ {k:"cPay", n:"年間返済額", v:0, u:"円", h:"0なら家計設定の通常月と増額月から算出"},
  {k:"cEx",  n:"追加の繰上返済（年額）", v:0, u:"円", h:"追加で返済する予定額"},
 
+{"g": "復職・時短勤務"},
+{"k": "backYear", "n": "復職する年", "u": "年", "v": 0, "h": "世帯年収に含まない手取り増加分だけを追加。本人の退職年まで"},
+{"k": "backMonth", "n": "復職する月", "u": "月", "v": 1, "h": "初年はこの月から月割り", "kindOverride": "plain"},
+{"k": "backAdd", "n": "復職後の年間増加額", "u": "円", "v": 0, "h": "時短中の手取り増加額を年換算"},
+{"k": "fullYear", "n": "通常勤務に戻る年", "u": "年", "v": 0, "h": "翌年以降に切り替える場合"},
+{"k": "fullAdd", "n": "通常勤務時の年間増加額", "u": "円", "v": 0, "h": "復職前からの増加額。時短分と入れ替え"},
+{"g": "年金・退職後"},
+{"k": "pAge", "n": "年金の受取開始年齢", "u": "歳", "v": 65, "h": ""},
+{"k": "pension", "n": "世帯の年金手取り年額", "u": "円", "v": 0, "h": "受取開始から毎年同額。未入力は0円"},
+{"g": "返済予定・金利変更"},
+{"k": "rateYear", "n": "住宅金利の変更年", "u": "年", "v": 0, "h": "変更しない場合は0"},
+{"k": "nextRate", "n": "変更後の住宅金利", "u": "%", "v": 0, "h": "返済額は住宅ローン欄で別に設定", "pct": true},
+{"k": "houseEnd", "n": "住宅の最終返済年", "u": "年", "v": 0, "h": "残高が分からないときだけ入力。返済額のみ計上"},
+{"k": "carEnd", "n": "車の最終返済年", "u": "年", "v": 0, "h": "残高が分からないときだけ入力。返済額のみ計上"},
+{"g": "車の買い替え"},
+{"k": "buyYear", "n": "車の買い替えの予定年", "u": "年", "v": 0, "h": "翌年以降の西暦"},
+{"k": "buyCost", "n": "1回の追加支出", "u": "円", "v": 0, "h": "生活費やローンに含まない金額"},
+{"k": "buyEvery", "n": "繰り返す間隔", "u": "年", "v": 0, "h": "0なら一度だけ。1なら毎年同額"},
+{"g": "住宅修繕"},
+{"k": "fixYear", "n": "住宅修繕の予定年", "u": "年", "v": 0, "h": "翌年以降の西暦"},
+{"k": "fixCost", "n": "1回の追加支出", "u": "円", "v": 0, "h": "生活費やローンに含まない金額"},
+{"k": "fixEvery", "n": "繰り返す間隔", "u": "年", "v": 0, "h": "0なら一度だけ。1なら毎年同額"},
+{"g": "家族旅行"},
+{"k": "tripYear", "n": "家族旅行の予定年", "u": "年", "v": 0, "h": "翌年以降の西暦"},
+{"k": "tripCost", "n": "1回の追加支出", "u": "円", "v": 0, "h": "生活費やローンに含まない金額"},
+{"k": "tripEvery", "n": "繰り返す間隔", "u": "年", "v": 0, "h": "0なら一度だけ。1なら毎年同額"},
  {g:"資産と運用", auto:"asset"},
- {k:"asset", n:"金融資産の現在額", v:0, u:"円", h:"「記録」の「残高」で残高を保存すると自動で入ります"},
- {k:"ret",   n:"期待運用利回り", v:5.0, u:"%", pct:true},
+ {k:"asset", n:"金融資産の現在額", v:0, u:"円", h:"自動設定で最新の預金と純資産記録の証券・保険等を合算。手入力は自動をオフ"},
+{"g": "運用する金額・手元に残す預金"},
+{"k": "stock", "n": "金融資産のうち証券", "u": "円", "v": 0, "h": "年初の証券だけに利回りを適用。全額売却可能と仮定"},
+{"k": "frozen", "n": "うち取り崩さない資産", "u": "円", "v": 0, "h": "保険など。金額を固定し生活費に使わない"},
+{"k": "otherLoan", "n": "その他の負債", "u": "円", "v": 0, "h": "残高固定。住宅と車を除く"},
+{"k": "annualBuy", "n": "年間の投資予定額", "u": "円", "v": 0, "h": "退職年まで。年間黒字と確保する預金を超える部分の範囲で年末に投資"},
+{"k": "reserve", "n": "確保したい預金", "u": "円", "v": 0, "h": "投資の上限と年末残高の警告に使用"},
+ {k:"ret",   n:"証券の想定利回り（手取り）", v:3.0, u:"%", pct:true},
  {k:"retPay",n:"退職金の見込み", v:0, u:"円"},
- {k:"retAge",n:"退職金を受け取る年齢", v:60, u:"歳"},
+ {k:"retAge",n:"給与の最終年齢・退職金受取", v:60, u:"歳"},
  {k:"home",  n:"自宅の想定価値", v:0, u:"円"},
  {k:"wdRate",n:"取り崩し率", v:4.0, u:"%", pct:true, h:"必要資産＝リタイア後の生活費÷この率"}
 ];
@@ -1040,7 +1085,11 @@ function defaults(){
           rules:DEF_RULES.map(function(r){return {kw:r.kw,k:r.k};}), lastExport:null, exportedRecs:0,
           auto:{income:false, living:false, hbal:true, cbal:true, asset:true}};
 }
-var DB=load()||defaults();
+function keepStart(o){
+ if(o?.setup&&!('stock' in o.setup)&&!o.snaps?.length&&o.setup.asset>0&&o.auto)o.auto.asset=false;
+ return o;
+}
+var DB=keepStart(load())||defaults();
 (function migrate(){
   var d=defaults();
   ["setup","assets"].forEach(function(sec){
@@ -1160,6 +1209,7 @@ function monthTotals(vals){
 /* 直近12ヶ月（記録済み）の集計 */
 function rolling(){
   var keys=Object.keys(DB.months).filter(function(k){return DB.months[k].__done&&!DB.months[k].__part;}).sort();
+  if(keys.length>=12&&shiftMonth(keys.at(-1),-11)!==keys.at(-12))return {ready:false,count:0,gaps:true};
   if(keys.length<12) return {count:keys.length, ready:false};
   var use=keys.slice(-12), sum={income:0,child:0,outflow:0,invest:0,spend:0,mort:0};
   use.forEach(function(k){
@@ -1169,7 +1219,7 @@ function rolling(){
   });
   sum.ready=true; sum.count=keys.length; sum.from=use[0]; sum.to=use[11];
   sum.incomeExClild=sum.income-sum.child;
-  sum.living=sum.spend - sum.mort - S("cPay");
+  sum.living=sum.spend - sum.mort - (planK().car?use.reduce((a,k)=>a+Math.min(carK(k),monthValues(k).v.orico),0):S("cPay"));
   return sum;
 }
 
@@ -1179,13 +1229,18 @@ function applyAuto(){
   if(DB.auto.income && r.ready) DB.setup.incNow=Math.round(r.incomeExClild);
   if(DB.auto.living && r.ready) DB.setup.living=Math.round(Math.max(0,r.living));
   var s=DB.snaps.length?DB.snaps[DB.snaps.length-1]:null;
-  if(s){
-    if(DB.auto.asset){
-      var a=0,g="";
-      ASSETS.forEach(function(f){if(f.g){g=f.g;return;} if(g==="資産") a+=Number(s.items[f.k])||0;});
-      if(!a && Number(s.asset)>0) a=Number(s.asset);   // 内訳が欠けている記録への保険
-      DB.setup.asset=a;
+  const latest=uBalances()[0];
+  if(DB.auto.asset&&(s||latest)){
+    const a=s?.items||{}, useBank=latest&&(!s||latest.date>=s.date);
+    if(s){
+      DB.setup.stock=Number(a.aSec)||0;
+      DB.setup.frozen=(Number(a.aIns1)||0)+(Number(a.aIns2)||0)+(Number(a.aOth)||0);
+      DB.setup.otherLoan=Number(a.lOth)||0;
     }
+    DB.setup.asset=(useBank?latest.total:Number(a.aBank)||0)+DB.setup.stock+DB.setup.frozen;
+    if(!DB.setup.asset&&s&&!useBank)DB.setup.asset=Number(s.asset)||0;
+  }
+  if(s){
     if(DB.auto.hbal) DB.setup.hBal=Number(s.items.lHome)||0;
     if(DB.auto.cbal) DB.setup.cBal=Number(s.items.lCar)||0;
   }
@@ -1201,35 +1256,74 @@ function applyAuto(){
 function eduFor(a){if(a<0)return 0;if(a<6)return S("edu0");if(a<12)return S("edu1");
   if(a<15)return S("edu2");if(a<18)return S("edu3");if(a<22)return S("edu4");return 0;}
 function chFor(a){if(a<0)return 0;if(a<3)return S("ch1");if(a<=18)return S("ch2");return 0;}
-function project(alt){
-  if(alt) return withSetup(alt,function(){return project();});
-  var rows=[], startYear=THIS_YEAR, startAge=THIS_YEAR-S("birth");
-  var N=Math.min(100,Math.max(1, 66-startAge));
-  var fa=S("asset"), hb=S("hBal"), cb=S("cBal");
-  var r=P("ret"), hr=P("hRate"), cr=P("cRate"), inf=P("infl"), rz=P("raise");
-  for(var i=0;i<N;i++){
-    var year=startYear+i, age=startAge+i;
-    var a1=year-S("k1Year"), a2=year-S("k2Year");
-    var base=S("incNow")+(year>=S("incYear")?S("incDelta"):0);
-    var income=age>S("retAge")?0:base*Math.pow(1+rz,i);
-    var lump=age===S("retAge")?S("retPay"):0;
-    var inTot=income+lump+chFor(a1)+chFor(a2);
-    var live=(S("living")+S("buffer"))*Math.pow(1+inf,i);
-    var edu=eduFor(a1)+eduFor(a2);
-    var hDue=year<S("hRevY")?S("hPay"):(S("hPay2")>0?S("hPay2"):S("hPay"));
-    var hPay=hb<=0?0:Math.min(hb*(1+hr),hDue+S("hEx"));
-    var cPay=cb<=0?0:Math.min(cb*(1+cr),S("cPay")+S("cEx"));
-    var ded=(year<=S("hDedEnd")&&hb>0)?Math.min(S("hDed"),hb*0.007):0;
-    inTot+=ded;
-    var out=live+edu+hPay+cPay, diff=inTot-out;
-    fa=Math.max(0,fa*(1+r)+diff*(1+r/2));
-    hb=Math.max(0,hb*(1+hr)-hPay);
-    cb=Math.max(0,cb*(1+cr)-cPay);
-    rows.push({year:year,age:age,income:inTot,ded:ded,live:live,edu:edu,hPay:hPay,cPay:cPay,
-      out:out,diff:diff,asset:fa,hBal:hb,cBal:cb,debt:hb+cb,net:fa-hb-cb});
-  }
-  return rows;
+// 表示中の比較条件。保存した設定は変更しない
+let outlook=0;
+const cases=['慎重','標準','楽観'];
+function carAnnual(){
+ return S('cPay')||Array.from({length:12},(_,m)=>carK('2000-'+String(m+1).padStart(2,'0'))).reduce((a,b)=>a+b,0);
 }
+function houseAnnual(){
+ const k=Object.keys(DB.months).sort().reverse().find(k=>DB.months[k].__done&&DB.months[k].mort>0);
+ return S('hPay')||(k?DB.months[k].mort*12:0);
+}
+function terms(mode){
+ const cap=(n,min,max)=>Math.max(min,Math.min(max,n));
+ return {rate:cap(P('ret')+.02*mode,-1,1),infl:cap(P('infl')-.005*mode,-.2,.3),
+ raise:cap(P('raise'),-.3,.3),hr:cap(P('hRate')-.005*mode,0,1)};
+}
+function project(alt,mode=outlook){
+ if(alt)return withSetup(alt,()=>project(null,mode));
+ const rows=[],ageNow=THIS_YEAR-S('birth'),n=Math.min(91,Math.max(1,90-ageNow));
+ const {rate,infl,raise,hr}=terms(mode);
+ const initial=Math.max(0,S('asset')),other=Math.min(initial,Math.max(0,S('frozen')));
+ let sec=Math.min(initial-other,Math.max(0,S('stock'))),cash=initial-other-sec;
+ let hb=S('hBal'),cb=S('cBal'),gap=0;
+ const h=houseAnnual(),c=carAnnual(),debts=S('otherLoan');
+ const pay=(bal,due,rate)=>{
+   let amount=0;
+   for(let m=0;m<12&&bal>0;m++){
+     bal*=1+rate/12;
+     const paid=Math.min(bal,due/12);bal-=paid;amount+=paid;
+   }
+   return [Math.round(bal),Math.round(amount)];
+ };
+ for(let i=1;i<=n;i++){
+   const year=THIS_YEAR+i,age=ageNow+i,a1=year-S('k1Year'),a2=year-S('k2Year');
+   const before=cash+sec+other-gap;
+   const base=Math.max(0,S('incNow')+(year>=S('incYear')?S('incDelta'):0));
+   const wage=age<=S('retAge')?Math.round(base*(1+raise)**i):0;
+   const partner=S('backYear')&&year>=S('backYear')&&age<=S('retAge')?
+     Math.round((year>=S('fullYear')&&S('fullYear')?S('fullAdd'):S('backAdd'))*
+       (year===S('backYear')?(13-Math.max(1,Math.min(12,S('backMonth')||1)))/12:1)):0;
+   const pension=age>=S('pAge')?S('pension'):0,lump=age===S('retAge')?S('retPay'):0;
+   const child=chFor(a1)+chFor(a2);
+   const price=(1+infl)**i;
+   const live=Math.round((S('living')+S('buffer'))*price);
+   const edu=Math.round((eduFor(a1)+eduFor(a2))*price);
+   const event=k=>year===S(k+'Year')||(S(k+'Year')>0&&year>S(k+'Year')&&S(k+'Every')>0&&(year-S(k+'Year'))%S(k+'Every')===0)?S(k+'Cost'):0;
+   const car=event('buy'),repair=event('fix'),trip=event('trip'),extra=car+repair+trip;
+   const due=year>=S('hRevY')&&S('hPay2')?S('hPay2'):h;
+   const newRate=S('rateYear')&&year>=S('rateYear')?Math.max(0,P('nextRate')-.005*mode):hr;
+   let hPay,cPay;
+   [hb,hPay]=pay(hb,due+S('hEx'),newRate);
+   [cb,cPay]=pay(cb,c+S('cEx'),Math.max(0,P('cRate')));
+   if(!S('hBal')&&year<=S('houseEnd'))hPay=due;
+   if(!S('cBal')&&year<=S('carEnd'))cPay=c;
+   const ded=year<=S('hDedEnd')&&hb>0?S('hDed'):0;
+   const income=wage+partner+pension+lump+ded+child,out=live+edu+hPay+cPay+extra,diff=income-out;
+   const gain=Math.round(sec*rate);sec+=gain;
+   cash+=diff-gap;gap=0;
+   const sale=Math.min(sec,Math.max(0,-cash));cash+=sale;sec-=sale;
+   if(cash<0){gap=-cash;cash=0}
+   const invest=age<=S('retAge')?Math.max(0,Math.min(S('annualBuy'),diff,cash-S('reserve'))):0;
+   cash-=invest;sec+=invest;
+   const asset=cash+sec+other,debt=hb+cb+debts;
+   rows.push({year,age,income,wage,partner,pension,lump,child,ded,live,edu,hPay,cPay,extra,car,repair,trip,
+     out,diff,asset,hBal:hb,cBal:cb,debt,net:asset-debt-gap,cash,sec,other,gap,gain,invest,sale,before,available:cash+sec-gap});
+ }
+ return rows;
+}
+
 function histPoints(){
   var by={};
   DB.snaps.forEach(function(x){
@@ -1910,8 +2004,15 @@ function buildSetup(){
       el.addEventListener("change",function(){DB.setup[f.k]=el.checked?1:0;save();renderAll();});
       return;
     }
-    if(f.kind==="money") attachMoney(el);
-    el.addEventListener("input",function(){DB.setup[f.k]=el.value===""?0:parseNum(el.value);save();renderAll();});
+    if(f.kind==="money"&&f.k!=='incDelta') attachMoney(el);
+    if(['incDelta','raise','ret','infl'].includes(f.k))el.inputMode='text';
+    el.addEventListener("blur",()=>{el.value=dispVal(f.kind,DB.setup[f.k])});
+    el.addEventListener("input",function(){let n=parseNum(el.value);
+      if(!['incDelta','raise','ret','infl'].includes(f.k))n=Math.max(0,n);
+      if(f.pct)n=Math.max(f.k==='infl'? -20:f.k==='raise'?-30:-100,Math.min(f.k==='infl'||f.k==='raise'?30:100,n));
+      else n=Math.min(1e11,Math.round(n));
+      if(f.u==='月')n=Math.max(1,Math.min(12,n));
+      DB.setup[f.k]=n;save();renderAll();});
   });
   host.querySelectorAll("input[data-auto]").forEach(function(cb){
     cb.addEventListener("change",function(){DB.auto[cb.dataset.auto]=cb.checked;save();renderAll();});
@@ -1935,7 +2036,7 @@ function syncSetupInputs(){
     if(f.auto==="income"||f.auto==="living"){
       lbl.textContent = r.ready
         ? "記録から自動（"+mLabelOf(r.from)+"〜"+mLabelOf(r.to)+"）"
-        : "記録から自動（あと"+(12-r.count)+"ヶ月）";
+        : "記録から自動（連続12か月の確定が必要）";
     } else {
       var s=DB.snaps.length?DB.snaps[DB.snaps.length-1]:null;
       lbl.textContent = s? "純資産の記録から自動（"+s.date+"）" : "純資産の記録から自動（未記録）";
@@ -1945,7 +2046,8 @@ function syncSetupInputs(){
     var a=(k==="incNow")?"income":"living";
     document.getElementById("st-"+k).disabled = !!(DB.auto[a] && r.ready);
   });
-  ["asset"].forEach(function(k){document.getElementById("st-"+k).disabled=!!(DB.auto.asset&&DB.snaps.length);});
+  ["asset","stock","frozen","otherLoan"].forEach(k=>byId("st-"+k).disabled=!!(DB.auto.asset&&(DB.snaps.length||(k==="asset"&&uBalances().length))));
+  if(DB.auto.asset&&uBalances().length)byId("autoLbl-asset").textContent="記録から自動（預金・証券等）";
   var mt=0; for(var mi=0;mi<12;mi++) mt+=recVal("mort",mi+1);
   document.getElementById("st-hPay").disabled = !!((r.ready&&r.mort>0)||mt>0);
   document.getElementById("st-hBal").disabled=!!(DB.auto.hbal&&DB.snaps.length);
@@ -2335,13 +2437,13 @@ function renderActualVsPlan(rows){
   var gap=p0.diff-expect;
   var bad=Math.abs(gap)>Math.max(200000,Math.abs(p0.diff)*0.2);
   host.innerHTML='<div class="banner '+(bad?"draft":"done")+'">'
-    +'<b>実際の1年と、今年の予測</b><br>'
+    +'<b>実際の1年と、翌年の試算</b><br>'
     +'実績（'+mLabelOf(r.from)+'〜'+mLabelOf(r.to)+'）　'+fmtMoney(act)+'円'
     +adj.map(function(x){return '<br>　'+x[0]+'　'+(x[1]>0?"＋":"−")+fmtMoney(Math.abs(x[1]))+'円';}).join("")
     +'<br>予測（'+p0.year+'年）　'+fmtMoney(p0.diff)+'円<br>'
     +(bad
-      ? '<b>差し引いても'+fmtMoney(Math.abs(gap))+'円合いません。</b>前提の収入か暮らしの費用が実態とずれています。'
-      : '計算は合っています。')
+      ? '<b>差し引いても'+fmtMoney(Math.abs(gap))+'円合いません。</b>復職・臨時支出などの前提も確認してください。'
+      : '調整後の差は小さめです。')
     +(auto?'<br>実績が前提に反映される設定です。'
           :'<br>前提は手入力です。実績に合わせるには「記録から自動」を入れてください。')
     +'</div>';
@@ -2363,7 +2465,7 @@ function renderProj(rows){
   ],{need:need,divider:hist.length,xTicks:lxt.length?lxt:null,
      tip:function(i){var d=lineRows[i];
        return {title:d.year+"年 ／ "+d.age+"歳"+(d.actual?"（実績 "+d.date+"）":"（予測）"),rows:[
-         ["金融資産",man(d.asset)+"円","#2F7A6B"],["ローン残",man(d.debt)+"円","#9E4438"],
+         ["金融資産",man(d.asset)+"円","#2F7A6B"],["負債",man(d.debt)+"円","#9E4438"],
          ["純資産",man(d.net)+"円","#1B2A41"]]
          .concat(d.actual?[]:[["年間差額",man(d.diff)+"円"]])};}});
   var barItems=acts.map(function(a){return {l:a.age+"歳",v:a.diff};})
@@ -2376,18 +2478,18 @@ function renderProj(rows){
         ["貯蓄・投資",man(d.invest)+"円"],["差額",man(d.diff)+"円"]]};
       return {title:d.year+"年 ／ "+d.age+"歳（予測）",rows:[
         ["収入",man(d.income)+"円"],["暮らし",man(d.live)+"円"],["教育費",man(d.edu)+"円"],
-        ["住宅ローン",man(d.hPay)+"円"],["車ローン",man(d.cPay)+"円"],
+        ["住宅ローン",man(d.hPay)+"円"],["車ローン",man(d.cPay)+"円"],["特別費",man(d.extra)+"円"],
         ["年間差額",man(d.diff)+"円"]]};}});
 
   var t=document.getElementById("projTable");
-  var h='<thead><tr><th>年 / 年齢</th><th>収入</th><th>暮らし</th><th>教育費</th><th>住宅</th><th>車</th><th>差額</th><th>金融資産</th><th>ローン残</th><th>純資産</th></tr></thead><tbody>';
+  var h='<thead><tr><th>年 / 年齢</th><th>収入</th><th>暮らし</th><th>教育費</th><th>住宅</th><th>車</th><th>特別費</th><th>差額</th><th>運用損益</th><th>金融資産</th><th>負債</th><th>累積不足</th><th>純資産</th></tr></thead><tbody>';
   acts.forEach(function(a){
     h+='<tr class="actual"><td>'+a.year+' / '+a.age+'歳<span class="tag act">実績'
       +(a.n<12?' '+a.n+'ヶ月':'')+'</span></td>'
-      +'<td>'+man(a.income)+'</td><td colspan="4" style="text-align:right">'+man(a.spend)+'（支出計）</td>'
+      +'<td>'+man(a.income)+'</td><td colspan="5" style="text-align:right">'+man(a.spend)+'（支出計）</td>'
       +'<td class="'+(a.diff>=0?"pos":"neg")+'">'+man(a.diff)+'</td>'
-      +'<td>'+(a.asset===null?"—":man(a.asset))+'</td>'
-      +'<td>'+(a.debt===null?"—":man(a.debt))+'</td>'
+      +'<td>—</td><td>'+(a.asset===null?"—":man(a.asset))+'</td>'
+      +'<td>'+(a.debt===null?"—":man(a.debt))+'</td><td>—</td>'
       +'<td class="'+(a.net===null?"":(a.net>=0?"pos":"neg"))+'"><b>'
       +(a.net===null?"—":man(a.net))+'</b></td></tr>';
   });
@@ -2400,9 +2502,9 @@ function renderProj(rows){
     pc=d.cBal;ph=d.hBal;
     h+='<tr class="'+(mile?"milestone":"")+'"><td>'+d.year+' / '+d.age+'歳'+tag+'</td>'
       +'<td>'+man(d.income)+'</td><td>'+man(d.live)+'</td><td>'+man(d.edu)+'</td>'
-      +'<td>'+man(d.hPay)+'</td><td>'+man(d.cPay)+'</td>'
+      +'<td>'+man(d.hPay)+'</td><td>'+man(d.cPay)+'</td><td>'+man(d.extra)+'</td>'
       +'<td class="'+(d.diff>=0?"pos":"neg")+'">'+man(d.diff)+'</td>'
-      +'<td>'+man(d.asset)+'</td><td>'+man(d.debt)+'</td>'
+      +'<td>'+man(d.gain)+'</td><td>'+man(d.asset)+'</td><td>'+man(d.debt)+'</td><td>'+man(d.gap)+'</td>'
       +'<td class="'+(d.net>=0?"pos":"neg")+'"><b>'+man(d.net)+'</b></td></tr>';
   });
   t.innerHTML=h+'</tbody>';
@@ -2415,12 +2517,12 @@ function advice(rows,need){
     ? "書き出しが"+bs.days+"日前で、それ以降に"+bs.fresh+"ヶ月ぶん記録しています。記録はこの端末のブラウザにしかありません。"
     : "まだ一度も書き出していません。記録が消えると元に戻せないので、設定から書き出してください。"});
 
-  if(S("hBal")>0&&S("hPay")<=0) out.push({p:99,
+  if(S("hBal")>0&&houseAnnual()<=0) out.push({p:99,
     t:"住宅ローンの年間返済額が0です。このままだと残高が減らず、利息で増える計算になります。定例額に毎月の返済額を入れるか、年間返済額を直接入れてください。"});
-  if(S("cBal")>0&&S("cPay")<=0) out.push({p:99,
+  if(S("cBal")>0&&carAnnual()<=0) out.push({p:99,
     t:"車ローンの年間返済額が0です。このままだと残高が減りません。設定に年間返済額を入れてください。"});
   var fire=null; rows.forEach(function(d){if(!fire&&d.net>=need)fire=d;});
-  if(!fire) out.push({p:92,t:"いまの前提では、65歳までに必要資産"+man(need)+"円に届きません。暮らしの費用か積立の想定を見直してください。"});
+  if(!fire) out.push({p:92,t:"いまの前提では、90歳までに必要資産"+man(need)+"円に届きません。暮らしの費用か積立の想定を見直してください。"});
 
   if(y<S("hRevY")){
     var up=Math.round((S("hPay2")-S("hPay"))/12);
@@ -2496,7 +2598,7 @@ function renderHome(rows){
     {need:need,fill:true,fillIdx:0,id:"h",divider:off,xTicks:hxt.length?hxt:null,
      tip:function(i){var d=allRows[i];
        var rw=[["純資産",man(d.net)+"円","#1B2A41"],["金融資産",man(d.asset)+"円"],
-         ["ローン残",man(d.debt)+"円"]];
+         ["負債",man(d.debt)+"円"]];
        if(!d.actual) rw.push(["控除・還付",man(d.ded)+"円"]);
        scn.forEach(function(x){var r2=x.rows[i-off];if(r2)rw.push([x.name,man(r2.net)+"円",x.c]);});
        return {title:d.year+"年 ／ "+d.age+"歳"+(d.actual?"（実績）":""),rows:rw};},
@@ -2510,7 +2612,7 @@ function renderHome(rows){
     ? '純資産 '+man(fire.net)+'円が、必要資産 '+man(need)+'円に届きます。運用や支出の変化で時期は前後します。'
     : '設定の収入・生活費・運用条件を変更して比較できます。';
 
-  var nowNet=S("asset")-S("hBal")-S("cBal"),e=document.getElementById("s-now");
+  var nowNet=S("asset")-S("hBal")-S("cBal")-S("otherLoan"),e=document.getElementById("s-now");
   e.textContent=man(nowNet)+"円";e.className="v num "+(nowNet>=0?"pos":"neg");
   document.getElementById("s-cross").textContent=cross?cross.age+"歳":"—";
   document.getElementById("s-car").textContent=carY?carY.age+"歳":"—";
@@ -2520,7 +2622,7 @@ function renderHome(rows){
 
   renderRecap(rows,need);
   var age=THIS_YEAR-S("birth");
-  document.getElementById("subhead").textContent="家計の記録と、"+age+"歳から65歳までの見通し";
+  document.getElementById("subhead").textContent="家計の記録と、"+age+"歳から90歳までの見通し";
   renderAdvice(rows,need);
 }
 
@@ -2530,7 +2632,7 @@ function sgnY(n){n=Math.round(n);return (n>0?"＋":n<0?"−":"±")+fmtMoney(Math
 /* 目標到達の時期（年・小数）。年ごとの計算を直線でつないで、月の単位まで出す */
 function fireYears(rows,need){
   if(!isFinite(need)) return null;
-  var prev=S("asset")-S("hBal")-S("cBal");
+  var prev=S("asset")-S("hBal")-S("cBal")-S("otherLoan");
   for(var i=0;i<rows.length;i++){
     var d=rows[i];
     if(d.net>=need){
@@ -2553,8 +2655,8 @@ function fireAlt(mod){
 }
 function moveTxt(b,a){
   if(b===null&&a===null) return null;
-  if(b===null) return "65歳までに届く計算になります";
-  if(a===null) return "65歳までに届かなくなります";
+  if(b===null) return "90歳までに届く計算になります";
+  if(a===null) return "90歳までに届かなくなります";
   var n=Math.round((a-b)*12);
   if(n===0) return "目標到達への影響は1ヶ月未満です";
   return "目標到達は約"+fmtMoney(Math.abs(n))+"ヶ月"+(n>0?"遅れる":"早まる")+"計算です";
@@ -2574,7 +2676,7 @@ function baseOf(mk){
     itemsOnly().forEach(function(f){av[f.k]+=(Number(v[f.k])||0)/ks.length;});});
   return {v:av,l:"平均"};
 }
-function carMonthly(){return S("cBal")>0?S("cPay")/12:0;}
+function carMonthly(){return S('cBal')>0||S('carEnd')>=THIS_YEAR?carAnnual()/12:0;}
 function livingOf(vals,t){return Math.max(0,t.spend-(Number(vals.mort)||0)-carMonthly());}
 function budgetAuto(){return Math.round(S("living")/12);}
 function budgetTotal(){var b=DB.budget||{};return b.total>0?b.total:budgetAuto();}
@@ -2789,7 +2891,7 @@ var SCN_COLORS=["#B07A22","#6B5A8E","#2A7D9B"];
 function scnSummary(setup){
   var rows=withSetup(setup,function(){return project();});
   var need=withSetup(setup,needAsset);
-  var fire=null,home=null,ph=S("hBal");
+  var fire=null,home=null,ph=setup.hBal;
   rows.forEach(function(d){
     if(!fire&&d.net>=need)fire=d;
     if(!home&&ph>0&&d.hBal<=0)home=d;
@@ -3142,7 +3244,7 @@ document.getElementById("exp").onclick=function(){
   toast("書き出しました");
 };
 function loadJSON(text){
-  var o=JSON.parse(text);
+  var o=keepStart(JSON.parse(text));
   if(!o||typeof o!=="object"||!o.setup)throw new Error("形式が違います");
   DB={plan:o.plan?kPlanValidate(o.plan):null,setup:o.setup||{},assets:o.assets||{},recurring:o.recurring||{},
       months:o.months||{},deposits:o.deposits&&typeof o.deposits==="object"?o.deposits:{},snaps:Array.isArray(o.snaps)?o.snaps:[],auto:o.auto||{},
@@ -3758,35 +3860,102 @@ function uYears(){
  uSet('uYears',hero+uCols(chart+pending,bars));
  byId('uYear').onchange=e=>{uYear=e.target.value;uYears()};
 }
+function reality(rows){
+ const keys=doneKeys().slice(-12);
+ if(!keys.length)return '';
+ const sum=keys.reduce((n,k)=>{const t=monthTotals(monthValues(k).v);return n+t.income-t.spend},0);
+ const diff=rows[0].diff;
+ return uBox('実績と比べる',uRow('確定した'+keys.length+'か月の月平均',uSigned(Math.round(sum/keys.length)))+
+ uRow(rows[0].year+'年の月平均',uSigned(Math.round(diff/12)))+
+ '<p>収入から支出を引いた額。積立は支出に含めません。'+(keys.length<12?'まだ1年分に満たないため賞与月などで偏ります。':'')+'年収・生活費の自動反映は連続12か月の確定後に設定で選べます。</p>');
+}
+function scenarioHead(rows){
+ const t=terms(outlook),pct=n=>Number((n*100).toFixed(2))+'%';
+ const notes=[],check=(id,label)=>notes.push(uMenu('set-'+id,label,'設定を確認'));
+ if(!S('hBal')&&S('houseEnd')<=THIS_YEAR&&houseAnnual())check('houseEnd','住宅の返済が未反映。残高か最終返済年を入力');
+ if(!S('cBal')&&S('carEnd')<=THIS_YEAR&&carAnnual())check('carEnd','車の返済が未反映。残高か最終返済年を入力');
+ if(!S('hBal')&&!S('cBal'))check('hBal','ローン残高はどちらも0円。純資産に残債を含みません');
+ if(S('hBal')&&!houseAnnual())check('hPay','住宅の返済額が0円です');
+ if(S('cBal')&&!carAnnual())check('cPay','車の返済額が0円です');
+ if(!S('hPay')&&houseAnnual()&&(S('hBal')||S('houseEnd')>THIS_YEAR))check('hPay','住宅の直近の引落額を12倍して仮置き中');
+ if(!S('hBal')&&S('cBal')&&!houseAnnual())check('hBal','住宅のローンは未設定です');
+ if(!S('stock')&&!S('annualBuy'))check('stock','証券と投資予定が0円。運用益は発生しません');
+ if(!S('buyCost')&&!S('fixCost')&&!S('tripCost'))check('tripYear','旅行・買い替え・修繕の追加支出は0円です');
+ if(S('hBal')&&!S('cBal')&&!carAnnual())check('cBal','車のローンは未設定です');
+ if(S('houseEnd')>THIS_YEAR&&!S('hBal')&&!houseAnnual())check('hPay','住宅の返済額を入力してください');
+ if(S('carEnd')>THIS_YEAR&&!S('cBal')&&!carAnnual())check('cPay','車の返済額を入力してください');
+ if(!S('pension'))check('pension','年金収入が0円です');
+ if(!S('edu4')||!S('edu3'))check('edu4','高校・大学の費用に0円の期間があります');
+ if(!S('k1Year')||!S('k2Year')||S('k1Year')===2020&&S('k2Year')===2023)check('k1Year','子どもの生年を確認してください');
+ if(DB.auto.asset&&DB.snaps.at(-1)?.items?.aSec)check('stock','証券に引き出せない分があれば自動設定をオフにして内訳を調整');
+ if(S('stock')+S('frozen')>S('asset'))check('asset','資産の内訳が総額を超過。総額を上限に計算中');
+ if(!S('asset'))check('asset','起点の金融資産は0円です');
+ else if(!DB.auto.asset&&uBalances().length)check('asset','起点の金融資産は手入力の設定額です');
+ if((S('incDelta')||DB.auto.income)&&S('backAdd'))check('incDelta','年収の増減と復職分の重複に注意');
+ if(S('childInSalary')&&(S('ch1')||S('ch2')))check('incNow','年収から児童手当を除いたか確認');
+ if(S('hDed'))check('hDed','手取り年収に住宅ローン控除が含まれていれば追加額は0円に');
+ const missing=rows.find(d=>d.gap>0),low=rows.find(d=>d.cash<S('reserve'));
+ const peak=rows.reduce((a,b)=>b.edu>a.edu?b:a);
+ const jump=(d,title,desc)=>uMenu('future-'+rows.indexOf(d),title,desc,man(d.available)+'円');
+ return '<div class="caseBar">'+cases.map((x,i)=>`<button data-case="${i-1}" aria-pressed="${outlook===i-1}">${x}</button>`).join('')+'</div>'+
+ `<p class="caseInfo">証券 ${pct(t.rate)}　物価 ${pct(t.infl)}　住宅金利 ${pct(t.hr)}${S('rateYear')?' → '+pct(Math.max(0,P('nextRate')-.005*outlook)):''}</p>`+
+ (notes.length?`<details class="k-box checks"><summary>前提を確認　${notes.length}件</summary>${notes.join('')}</details>`:'')+
+ uBox('預金と証券でまかなえる？',
+ '<p>現在の残高を年末と仮定。'+rows[0].year+'年から試算します。</p>'+
+ (missing?jump(missing,missing.year+'年に初めて資金不足','不足額を翌年に繰り越します'):uRow('入力済みの条件での不足','なし'))+
+ (low?jump(low,low.year+'年に預金が目標未満','年末預金 '+moneyK(low.cash)):'')+
+ (peak.edu?jump(peak,peak.year+'年に教育費がピーク','教育費 '+moneyK(peak.edu)):'')+
+ ((missing||low||peak.edu)?'<p>右の金額は年末の預金と証券から累積不足額を引いた額です。</p>':''));
+}
 function uLongTerm(rows){
  const ready=S('incNow')>0&&S('living')>0&&S('birth')>0&&S('birth')<=THIS_YEAR;
- const intro=ready?uBox('',uMenu('base','試算の条件を変更',`手取り年収 ${moneyK(S('incNow'))} ・ 生活費 ${moneyK(S('living'))}／年`)+'<p>年齢・運用利回り・ローン残高もご確認ください。未入力の費用は0円で計算します。金融資産は0円が下限です。</p>'):
+ const intro=ready?uBox('',uMenu('base','試算の条件を変更',`手取り年収 ${moneyK(S('incNow'))} ・ 生活費 ${moneyK(S('living'))}／年`)+
+ uMenu('set-stock','資産・投資の内訳',`金融資産 ${moneyK(S('asset'))} ／ うち証券設定 ${moneyK(S('stock'))}`)+
+ uMenu('set-backYear','復職と時短勤務','世帯年収に未反映の増加分')+uMenu('set-tripYear','家族旅行','一度だけ、または指定の間隔で繰り返し')+
+ uMenu('set-buyYear','車の買い替え')+uMenu('set-fixYear','住宅修繕')+
+ `<details><summary>計算方法と注意点</summary><p>現在の残高を今年末と仮定し、翌年から年末ごとに試算。今年の残りの入出金は含みません。確定した連続12か月の実績は設定で自動反映できます。生活費に含めた教育費・旅行費を重ねて入力しないでください。</p>
+ <p>標準は設定値。慎重は証券利回りを2ポイント下げ、物価と住宅金利を0.5ポイント上げます。楽観は逆方向です。住宅金利の下限は0%。金利変更で返済額は自動改定しません。</p>
+ <p>預金は無利息。証券のみ年初残高に利回りを適用。黒字から設定額まで年末に投資。赤字は預金、証券の順に使い、不足は無利息で繰越。売却できない資産は「取り崩さない資産」に含めてください。保険やその他の負債は固定です。</p>
+ <p>生活費と教育費は物価連動。教育費は子どもごとに年齢で概算。給与は退職年まで。特別費・年金は定額です。住宅返済は年 ${moneyK(houseAnnual())}、車は年 ${moneyK(carAnnual())} が基準。未設定の費用は0円です。</p></details>`):
  uBox('長期の試算を始める','<p>生年を確認し、手取り年収と年間の生活費を設定してください。月の実績は条件の入力前から見られます。</p>'+[['birth','生まれた年'],['incNow','手取り年収'],['living','年間の生活費']].map(([key,n])=>uMenu('set-'+key,n,'',S(key)?(key==='birth'?escK(S(key))+'年':moneyK(S(key))):'<em class="wait">未入力</em>')).join('')+uBtn('base','長期の条件を開く','k-primary'));
  for(const id of ['uLong','uFuture'])for(const el of byId(id).children)if(!el.id.endsWith('Intro'))el.hidden=!ready;
- uSet('uLongIntro',intro);
- if(!ready){uSet('uFutureIntro',intro);return}
+ if(!ready){uSet('uLongIntro',intro);uSet('uFutureIntro',intro);return}
+ const head=scenarioHead(rows);
+ uSet('uLongIntro',head+reality(rows)+intro);
  const events=[];
  let prev={hBal:S('hBal'),cBal:S('cBal')};
- rows.forEach((r,i)=>{
+ rows.forEach((d,i)=>{
    const labels=[];
-   if(prev.hBal>0&&!r.hBal)labels.push('住宅ローン完済');
-   if(prev.cBal>0&&!r.cBal)labels.push('車ローン完済');
-   if(r.age===S('retAge'))labels.push('退職予定');
-   if(r.year===S('incYear')&&S('incDelta'))labels.push('収入の変化');
-   if(i&&prev.edu!==r.edu)labels.push('教育費の変化');
-   if(labels.length)events.push(uMenu('future-'+i,r.year+'年 ・ '+r.age+'歳',labels.join('、')));
-   prev=r;
+   if(prev.hBal>0&&!d.hBal)labels.push('住宅ローン完済');
+   if(prev.cBal>0&&!d.cBal)labels.push('車ローン完済');
+   if(d.age===S('retAge'))labels.push('退職予定');
+   if(d.pension&&d.age===S('pAge'))labels.push('年金開始');
+   if(d.partner&&d.year===S('backYear'))labels.push('復職');
+   if(d.partner&&d.year===S('fullYear'))labels.push('通常勤務');
+   if(d.year===S('incYear')&&S('incDelta'))labels.push('収入の変化');
+   if(i&&prev.edu!==d.edu&&[6,12,15,18,22].some(a=>[S('k1Year'),S('k2Year')].includes(d.year-a)))labels.push('教育費の変化');
+   if(d.car)labels.push('車の購入');
+   if(d.repair)labels.push('住宅修繕');
+   if(d.trip&&S('tripEvery')!==1)labels.push('旅行');
+   if(labels.length)events.push(uMenu('future-'+i,d.year+'年 ・ '+d.age+'歳',labels.join('、')));
+   prev=d;
  });
  const index=Math.max(0,rows.findIndex(d=>d.year===uAgeYear));
- uSet('uFutureIntro','<div id="uFutureCard"></div>'+uBox('年を動かして比べる',`<input id="uSlide" aria-label="試算年" type="range" min="0" max="${rows.length-1}" value="${index}"><div class="k-flex"><span class="u-dim">${rows[0].year}年</span><span class="u-dim">${rows.at(-1).year}年</span></div><div id="uLife"></div>`)+(events.length?uBox('転機となる年',events.join('')):'')+intro);
+ const keys=rows.map((d,i)=>[d,i]).filter(([d,i])=>[60,65,75,90].includes(d.age)||!i);
+ uSet('uFutureIntro',head+'<div id="uFutureCard"></div>'+uBox('年ごとの内訳',`<div class="ageKeys">${keys.map(([d,i])=>uBtn('future-'+i,d.age+'歳')).join('')}</div><input id="uSlide" aria-label="試算年" type="range" min="0" max="${rows.length-1}" value="${index}"><div class="k-flex"><span>${rows[0].year}年</span><span>${rows.at(-1).year}年</span></div><div id="uLife"></div>`)+intro+reality(rows)+(events.length?uBox('転機となる年',events.join('')):''));
  const slide=byId('uSlide');
  slide.oninput=()=>{
    const d=rows[+slide.value];uAgeYear=d.year;
-   uSet('uFutureCard',uHero(`${d.year}年 ・ ${d.age}歳 <span>純資産の試算</span>`,d.net,'年末の金融資産から住宅・車ローンの残高を引いた額',[['金融資産',yen(d.asset)],['ローン残高',yen(d.debt)]]));
-   uSet('uLife',uRow('年間収入',moneyK(d.income))+uRow('生活費・予備費',moneyK(d.live))+uRow('教育費',moneyK(d.edu))+uRow('住宅・車の返済',moneyK(d.hPay+d.cPay))+uRow('年間収支',uSigned(d.diff),'u-result'));
+   uSet('uFutureCard',uHero(`${d.year}年 ・ ${d.age}歳 <span>${cases[outlook+1]} ／ 純資産</span>`,d.net,d.gap?'累積不足額 '+moneyK(d.gap)+' を差し引いています':'年末の金融資産から負債を引いた額',[['金融資産',yen(d.asset)],['負債',yen(d.debt)]]));
+   const row=(title,n)=>uRow(title,moneyK(n)),opt=(title,n)=>n?row(title,n):'';
+   uSet('uLife',row('年間収入',d.income)+'<details><summary>収入の内訳</summary>'+row('給与・賞与など',d.wage)+opt('復職による増加',d.partner)+opt('児童手当',d.child)+opt('年金',d.pension)+opt('退職金',d.lump)+opt('住宅ローン控除',d.ded)+'</details>'+
+   row('生活費・予備費',d.live)+row('教育費',d.edu)+row('住宅返済',d.hPay)+row('車の返済',d.cPay)+opt('車の買い替え',d.car)+opt('住宅修繕',d.repair)+opt('旅行',d.trip)+uRow('年間収支',uSigned(d.diff),'u-result')+
+   uRow('証券の運用損益',uSigned(d.gain))+uRow('年間の増減（不足込み）',uSigned(d.diff+d.gain),'u-result')+opt('預金から証券へ',d.invest)+opt('証券の取り崩し',d.sale)+row('年末の預金',d.cash)+row('年末の証券',d.sec)+opt('取り崩さない資産',d.other)+opt('累積不足額',d.gap)+
+   '<h3>同じ年の金融資産を比較</h3>'+cases.map((name,i)=>{const v=i-1===outlook?d:project(null,i-1)[+slide.value];return uRow(name+(v.gap?'（不足 '+man(v.gap)+'円）':''),moneyK(v.asset))}).join(''));
  };
  slide.oninput();
 }
+
 function uAssets(){
  const history=uBalances(),o=history.find(r=>r.date===uAssetDate)||history[0];
  const stamp=s=>s.replaceAll('-','/');
@@ -3823,12 +3992,14 @@ document.addEventListener('click',event=>{
    const select=step.parentElement.querySelector('select'),i=select.selectedIndex-Number(step.dataset.step);
    if(i>=0&&i<select.options.length){select.selectedIndex=i;select.dispatchEvent(new Event('change'))}return;
  }
+ const variant=event.target.closest('[data-case]');
+ if(variant){outlook=Number(variant.dataset.case);renderAll();return}
  const tab=event.target.closest('.u-tab button');
  if(tab){uSwitch(tab.parentElement.id,+tab.dataset.index);return}
  const b=event.target.closest('[data-u]');if(!b)return;
  const action=b.dataset.u,tail=action.slice(action.indexOf('-')+1);
  if(action.startsWith('set-')){kGoto('setup');byId('uSearch').value='';uSearch();uGo('st-'+tail);return}
- if(action.startsWith('future-')){const slide=byId('uSlide');slide.value=tail;slide.oninput();uGo('uFutureCard');return}
+ if(action.startsWith('future-')){if(!byId('v-proj').classList.contains('on'))kGoto('proj');uSwitch('uYearMode',1);const slide=byId('uSlide');slide.value=tail;slide.oninput();uGo('uFutureCard');return}
  if(action.startsWith('year-')){kGoto('proj');uYear=tail;uYears();uSwitch('uYearMode',0);return}
  if(action.startsWith('record-')){hubOpen(0,tail);return}
  if(action.startsWith('month-')){kGoto('card');scopeK='all';kChoose(tail);return}
@@ -4000,7 +4171,7 @@ uInit();
 
 /* ============ boot ============ */
 function boot(){
-  uLastLedger=uFocus=uYear=uAssetDate="";uScenario={};balanceDirty=false;buildSetup();uGroups();buildRecurring();buildBudget();buildLedger();buildAssets();renderAll();
+  outlook=0;uAgeYear="";uLastLedger=uFocus=uYear=uAssetDate="";uScenario={};balanceDirty=false;buildSetup();uGroups();buildRecurring();buildBudget();buildLedger();buildAssets();renderAll();
   ["horizon","bars","projChart","projBars","snapChart"].forEach(function(id){
     chartTip(document.getElementById(id));
   });

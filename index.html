@@ -990,13 +990,20 @@ var SETUP=[
  {g:"住宅ローン", auto:"hbal"},
  {k:"hBal", n:"残高", v:0, u:"円"},
  {k:"hRate",n:"現在の金利",h:"初期値は仮。銀行の通知で確認", v:1.000, u:"%", pct:true},
+ {k:"monthlyDue",n:"通常月の返済額",v:0,u:"円",h:"入力すると詳細計算に切替。0で従来の年額計算"},
+ {k:"loanYear",n:"残高の基準年",v:0,u:"年"},
+ {k:"loanMonth",n:"基準月（返済後）",v:12,u:"月",kindOverride:"plain"},
+ {k:"bonusDebt",n:"残高のうち増額返済分",v:0,u:"円"},
+ {k:"bonusExtra",n:"ボーナス1回の追加額",v:0,u:"円",h:"通常月分を除く。増額なしは残高と追加額を0に"},
+ {k:"bonusStart",n:"年内最初の増額月",u:"月",kindOverride:"plain",v:1,h:"1〜6月。2回目は半年後"},
+ {k:"fiveCap",n:"5年ごとに返済額を再計算",v:0,kindOverride:"check",u:"",h:"詳細計算用。前回の125％を上限と仮定"},
  {k:"hPay", n:"年間返済額", v:0, u:"円", h:"記録が12ヶ月そろえばその実績、なければ定例額の合計。どちらも無ければ手入力"},
 {"k": "rateYear", "n": "住宅金利の変更年", "u": "年", "v": 0, "h": "変更しない場合は0"},
 {"k": "nextRate", "n": "変更後の住宅金利", "u": "%", "v": 0, "h": "返済額は住宅ローン欄で別に設定", "pct": true},
- {k:"hRevY",n:"返済額が見直される年", v:2030, u:"年", h:"変動金利の5年ルールなど"},
+ {k:"hRevY",n:"返済額が見直される年", v:2030, u:"年", h:"最初に新しい返済額を支払う年。詳細計算では1月に見直し"},
  {k:"hPay2",n:"見直し後の年間返済額", v:0, u:"円", h:"見直し時の残高と金利で再計算された額。改定通知が来たら実額に直す"},
-{"k": "houseEnd", "n": "住宅の最終返済年", "u": "年", "v": 0, "h": "月額比較に使用。年表では残高未入力時のみこの年まで計上"},
- {k:"endMonth",n:"最終返済月",v:12,u:"月",kindOverride:"plain",h:"月額比較用。初期値は12月"},
+{"k": "houseEnd", "n": "住宅の最終返済年", "u": "年", "v": 0, "h": "詳細計算の完済年。簡易計算では残高未入力時の支払期限"},
+ {k:"endMonth",n:"最終返済月",v:12,u:"月",kindOverride:"plain",h:"初期値は12月"},
  {k:"hEx",  n:"追加の繰上返済（年額）", v:0, u:"円", h:"追加で返済する予定額"},
  {k:"hDed", n:"住宅ローン控除の追加手取り", v:0, u:"円", h:"年収に含めた分は除外。残高がある年末に設定額を加算。"},
  {k:"hDedEnd",n:"控除が終わる年", v:2035, u:"年", h:"入居年から13年間など"},
@@ -1273,7 +1280,7 @@ function applyAuto(){
     if(!DB.setup.asset&&s&&!useBank)DB.setup.asset=Number(s.asset)||0;
   }
   if(s){
-    if(DB.auto.hbal) DB.setup.hBal=Number(s.items.lHome)||0;
+    if(DB.auto.hbal&&!S("monthlyDue")) DB.setup.hBal=Number(s.items.lHome)||0;
     if(DB.auto.cbal) DB.setup.cBal=Number(s.items.lCar)||0;
   }
   // 住宅ローンの年間返済額は、実績があればそこから、なければ定例額から
@@ -1295,6 +1302,7 @@ function carAnnual(){
  return S('cPay')||Array.from({length:12},(_,m)=>carK('2000-'+String(m+1).padStart(2,'0'))).reduce((a,b)=>a+b,0);
 }
 function houseAnnual(){
+ if(mortgageValid())return S('monthlyDue')*12+S('bonusExtra')*2;
  const k=Object.keys(DB.months).sort().reverse().find(k=>DB.months[k].__done&&DB.months[k].mort>0);
  return S('hPay')||(k?DB.months[k].mort*12:0);
 }
@@ -1310,6 +1318,7 @@ function project(alt,mode=outlook){
  const initial=Math.max(0,S('asset')),other=Math.min(initial,Math.max(0,S('frozen')));
  let sec=Math.min(initial-other,Math.max(0,S('stock'))),cash=initial-other-sec;
  let hb=S('hBal'),cb=S('cBal'),gap=0;
+ const schedule=mortgageSchedule(-.5*mode);
  const h=houseAnnual(),c=carAnnual(),debts=S('otherLoan');
  const pay=(bal,due,rate)=>{
    let amount=0;
@@ -1334,10 +1343,12 @@ function project(alt,mode=outlook){
    const edu=Math.round((eduFor(a1)+eduFor(a2))*price);
    const event=k=>year===S(k+'Year')||(S(k+'Year')>0&&year>S(k+'Year')&&S(k+'Every')>0&&(year-S(k+'Year'))%S(k+'Every')===0)?S(k+'Cost'):0;
    const car=event('buy'),repair=event('fix'),trip=event('trip'),extra=car+repair+trip;
-   const due=year>=S('hRevY')&&S('hPay2')?S('hPay2'):h;
+   const due=S('hRevY')&&year>=S('hRevY')&&S('hPay2')?S('hPay2'):h;
    const newRate=S('rateYear')&&year>=S('rateYear')?Math.max(0,P('nextRate')-.005*mode):hr;
    let hPay,cPay;
-   [hb,hPay]=pay(hb,due+S('hEx'),newRate);
+   if(schedule){
+     const yr=schedule.years[year];hb=Math.round(yr?.balance||0);hPay=Math.round(yr?.paid||0);
+   }else [hb,hPay]=pay(hb,due+S('hEx'),newRate);
    [cb,cPay]=pay(cb,c+S('cEx'),Math.max(0,P('cRate')));
    if(!S('hBal')&&year<=S('houseEnd'))hPay=due;
    if(!S('cBal')&&year<=S('carEnd'))cPay=c;
@@ -2082,7 +2093,12 @@ function syncSetupInputs(){
   if(DB.auto.asset&&uBalances().length)byId("autoLbl-asset").textContent="記録から自動（預金・証券等）";
   var mt=0; for(var mi=0;mi<12;mi++) mt+=recVal("mort",mi+1);
   document.getElementById("st-hPay").disabled = !!((r.ready&&r.mort>0)||mt>0);
-  document.getElementById("st-hBal").disabled=!!(DB.auto.hbal&&DB.snaps.length);
+  document.getElementById("st-hBal").disabled=!!(DB.auto.hbal&&DB.snaps.length&&!S('monthlyDue'));
+  const detailed=!!S('monthlyDue');
+  document.querySelector('[data-auto=hbal]').disabled=detailed;
+  if(detailed)byId('autoLbl-hbal').textContent='詳細計算中は残高を手動更新';
+  for(const id of ['hPay','hPay2'])byId('st-'+id).closest('.field').hidden=detailed;
+  if(detailed)byId('st-hPay').value=fmtMoney(houseAnnual());
   document.getElementById("st-cBal").disabled=!!(DB.auto.cbal&&DB.snaps.length);
 }
 function buildRecurring(){
@@ -2556,7 +2572,7 @@ function advice(rows,need){
   var fire=null; rows.forEach(function(d){if(!fire&&d.net>=need)fire=d;});
   if(!fire) out.push({p:92,t:"いまの前提では、90歳までに必要資産"+man(need)+"円に届きません。暮らしの費用か積立の想定を見直してください。"});
 
-  if(y<S("hRevY")){
+  if(!S("monthlyDue")&&y<S("hRevY")){
     var up=Math.round((S("hPay2")-S("hPay"))/12);
     if(up>0) out.push({p:82,t:S("hRevY")+"年に住宅ローンの返済額が見直されます。金利が今のままでも月"+fmtMoney(up)+"円増える計算です。"});
   }
@@ -3481,7 +3497,7 @@ function reviewGuide(){
  <h4>予定が変わったとき</h4>
  ${upcoming.map(([id,label])=>fact(id,S(id)+'年 ・ '+label,'設定中の予定を確認')).join('')}
  ${fact('rateYear','住宅ローンの変更通知','適用年と変更後の金利を確認。返済額の改定は別に設定')}
- ${fact('hPay2','住宅の返済額が変わるとき','見直し年と新しい年間返済額を入力')}
+ ${S('monthlyDue')?fact('monthlyDue','住宅の返済額が変わるとき','通常月・増額分・基準年月と残高を一緒に更新'):fact('hPay2','住宅の返済額が変わるとき','見直し年と新しい年間返済額を入力')}
  ${uMenu('plan','車の返済条件が変わったら','通常月と増額分を更新。年表で年間返済額を直接指定している場合はそちらが優先')}
  ${fact('cPay','車の年間返済額','0円なら通常月と増額月から計算。残高か最終返済年も確認')}
  ${fact('backYear','復職・時短勤務','最初の給与が出たら、既に世帯年収に含めた分を除いて増加額を確認')}
@@ -3815,6 +3831,129 @@ function uSwitch(id,index){
  if(id==='uWhen')byId('uRecap').hidden=!!index||!doneKeys().length;
 }
 
+
+function mortgageValid(){
+ const y=S('loanYear'),m=S('loanMonth'),end=S('houseEnd'),last=S('endMonth'),b=S('bonusStart');
+ return S('monthlyDue')>0&&S('hBal')>0&&S('bonusDebt')<S('hBal')&&y>=1900&&y<=THIS_YEAR&&m>=1&&m<=12&&
+ y*12+m<=THIS_YEAR*12+NOW.getMonth()+1&&end<=y+100&&last>=1&&last<=12&&end*12+last>y*12+m&&
+ (!S('bonusDebt')&&!S('bonusExtra')||S('bonusDebt')&&S('bonusExtra')&&b>=1&&b<=6)&&
+ (!S('fiveCap')||S('hRevY')>y&&S('hRevY')<=end);
+}
+function mortgageSchedule(shift=0,prepay=0){
+ if(!mortgageValid())return null;
+ const start=S('loanYear')*12+S('loanMonth'),end=S('houseEnd')*12+S('endMonth'),first=S('bonusStart');
+ let bonus=S('bonusDebt'),normal=S('hBal')-bonus,monthly=S('monthlyDue'),extra=S('bonusExtra');
+ const years={},reviews=[],entries=[],pmt=(v,i,n)=>i?v*i/-Math.expm1(-n*Math.log1p(i)):v/n;
+ const rateAt=y=>(S('rateYear')&&y>=S('rateYear')?S('nextRate'):S('hRate'));
+ let accrued=bonus*((S('loanMonth')-first+12)%6)*rateAt(S('loanYear'))/1200;
+ let interest=0,balloon=0,short=false,paidExtra=0;
+ for(let t=start+1;t<=end&&normal+bonus>.001;t++){
+   const y=Math.floor((t-1)/12),m=t-y*12,rate=Math.max(0,rateAt(y)+(y>=THIS_YEAR?shift:0)),r=rate/1200;
+   const yr=years[y]??={paid:0,balance:0};
+   if(t===start+1&&prepay){
+     paidExtra=Math.min(normal,prepay);normal-=paidExtra;
+   }
+   if(m===1&&S('fiveCap')&&y>=S('hRevY')&&(y-S('hRevY'))%5===0){
+     const a=pmt(normal,r,end-t+1),n=Math.floor((end-t-first+2)/6)+1;
+     const b=bonus&&n>0?pmt(bonus,6*r,n):0;
+     const before=monthly*12+extra*2;
+     const capped=a>monthly*1.25||b>extra*1.25;
+     monthly=Math.floor(Math.min(a,monthly*1.25));extra=Math.floor(Math.min(b,extra*1.25));
+     reviews.push({y,monthly,extra,capped,before,annual:monthly*12+extra*2});
+   }
+   const isBonus=(m-first)%6===0;
+   const ni=normal*r;accrued+=bonus*r;
+   const bi=isBonus||t===end?accrued:0;
+   if(bi)accrued=0;
+   interest+=ni+bi;
+   if(ni>monthly||bi>extra)short=true;
+   const pn=Math.min(normal+ni,monthly),pb=isBonus?Math.min(bonus+bi,extra):0;
+   normal+=ni-pn;bonus+=bi-pb;
+   const ex=m===12?Math.min(normal,S('hEx')):0;
+   normal-=ex;
+   if(t===end){balloon=normal+bonus;normal=bonus=0}
+   const paid=pn+pb+balloon;
+   yr.paid+=paid+ex;yr.balance=normal+bonus;
+   entries.push({y,m,rate,paid,ni,bi,pn,pb,monthly,extra,balance:yr.balance});
+ }
+ return {years,reviews,entries,interest,balloon,short,paidExtra};
+}
+function mortgageDue(k){
+ const [y,m]=k.split('-').map(Number);
+ return mortgageSchedule()?.entries.find(v=>v.y===y&&v.m===m)?.paid;
+}
+const loanFileButton=()=>'<label class="k-jump" style="display:inline-flex;align-items:center;cursor:pointer">返済条件を読み込む<input type="file" hidden accept=".json,application/json" onchange="readMortgage(this)"></label>';
+async function readMortgage(input){
+ const f=input.files[0];if(!f)return;
+ try{
+   if(f.size>8192)throw Error();
+   const a=JSON.parse(await f.text());
+   if(a.format!=='mortgage-1')throw Error();
+   const cfg={};
+   for(const k of ['hBal','bonusDebt','monthlyDue','bonusExtra','bonusStart','loanYear','loanMonth','hRate','rateYear','nextRate','houseEnd','endMonth','hRevY','fiveCap']){
+     const v=a[k],pct=k==='hRate'||k==='nextRate';
+     if(!Number.isFinite(v)||v<0||v>(pct?100:1e11)||(!pct&&!Number.isInteger(v)))throw Error();
+     cfg[k]=v;
+   }
+   if(cfg.fiveCap>1||cfg.rateYear>cfg.houseEnd||!withSetup(cfg,mortgageValid))throw Error();
+   if(!confirm(`${cfg.loanYear}年${cfg.loanMonth}月返済後　残高 ${yen(cfg.hBal)}円\n通常月 ${yen(cfg.monthlyDue)}円　増額月 ${yen(cfg.monthlyDue+cfg.bonusExtra)}円\n${cfg.houseEnd}年${cfg.endMonth}月完済予定\n住宅ローン条件を更新し、残高の自動連動をオフにします。年額の手入力設定は詳細設定中は使用しません。家計の実績はそのままです。`))return;
+   loanStress=loanLump=0;Object.assign(DB.setup,cfg);DB.auto.hbal=false;uScenario={};save();renderAll();byId('loanBox').open=true;uGo('loanBox');toast('返済条件を更新しました');
+ }catch{toast('返済条件の形式・年月・金額を確認してください')}
+ finally{input.value=''}
+}
+let loanStress=0,loanLump=0;
+function mortgagePanel(box){
+ const fmt=n=>yen(n)+'円',base=mortgageSchedule(),plan=mortgageSchedule(loanStress),now=THIS_YEAR*12+NOW.getMonth()+1;
+ const tools=`<div class="u-actions">${uBtn('loanEdit','返済条件を確認・変更')}${loanFileButton()}</div>`;
+ if(!base){box.innerHTML='<summary><strong>住宅ローン</strong><span>条件を確認</span><small>詳細試算は未反映です</small></summary><p>残高と基準年月・最終年月を確認。ボーナスは追加額と残高を両方入力し、最初の増額月は1〜6月で指定。見直し年は基準年の翌年以降に設定してください。年表は簡易計算中です。</p>'+tools;return}
+ const currentRecorded=DB.months[uToday().slice(0,7)]?.mort>0;
+ const upcoming=p=>p.entries.find(v=>v.y*12+v.m>=now+(currentRecorded?1:0));
+ const next=upcoming(plan),regular=upcoming(base);
+ const rev=p=>p.reviews.find(v=>v.y>THIS_YEAR),a=rev(base),b=rev(plan);
+ const countdown=a?(a.y*12+1-now):0;
+ const annual=v=>v.monthly*12+v.extra*2;
+ const summary=a?`${a.y}年1月まで${countdown}か月 ・ 通常月 ${fmt(a.monthly)}の見込み`:regular?'次の引落目安 '+fmt(regular.paid):'試算上の返済期間が終了しました';
+ const row=(label,x,y)=>`<div><span>${label}</span><b>${fmt(x)}</b><b>${fmt(y)}</b></div>`;
+ const balance=age=>plan.years[S('birth')+age]?.balance||0;
+ const peak=S('birth')&&S('k1Year')?project(null,0).filter(d=>d.edu&&plan.years[d.year]?.paid).sort((x,y)=>y.edu-x.edu)[0]:null;
+ const later=now+60;
+ const left=p=>p.entries.find(v=>v.y*12+v.m===later)?.balance||0;
+ const warning=plan.short?'利息が返済額を超える月があります。以降は不足を残高に加えた参考値です。':'';
+ const bonus=plan.entries.find(v=>v.y*12+v.m>=now+(currentRecorded?1:0)&&v.pb>0);
+ box.innerHTML=`<summary><strong>住宅ローン</strong><span>${regular?regular.y+'年'+regular.m+'月 '+fmt(regular.paid):'返済条件'}</span><small>${summary}</small></summary>
+ <div class="loanBody">${uRow(S('loanYear')+'年'+S('loanMonth')+'月返済後',fmt(S('hBal')))}
+ ${regular?`<p>通常月 ${fmt(regular.monthly)}${regular.extra?' ／ '+S('bonusStart')+'・'+(S('bonusStart')+6)+'月は '+fmt(regular.monthly+regular.extra):''}。年換算 ${fmt(annual(regular))}。</p>`:''}
+ ${next?`<h3>金利が上がったら</h3><div class="loanOptions">${[0,.5,1].map(n=>`<button type="button" data-stress="${n}" aria-pressed="${loanStress===n}">${n?'＋'+n+'pt':'設定どおり'}</button>`).join('')}</div>
+ <p>${next.y}年${next.m}月の試算　年${+next.rate.toFixed(4)}％ ・ ここでの比較は年表に反映しません。</p>
+ <div class="loanGrid"><div><span>返済内訳</span><b>元金</b><b>利息</b></div>
+ ${row('通常分',next.pn-next.ni,next.ni)}${next.pb?row('増額分',next.pb-next.bi,next.bi):''}</div>
+ ${bonus&&!next.pb?uRow('次の増額月 '+bonus.y+'年'+bonus.m+'月',fmt(bonus.paid)):''}
+ ${b?`<h3>${b.y}年1月の見直し目安</h3><div class="loanGrid"><div><span></span><b>見直し前</b><b>見直し後</b></div>
+ ${row('通常月',next.monthly,b.monthly)}${next.extra?row('増額月',next.monthly+next.extra,b.monthly+b.extra):''}
+ ${row('年換算',b.before,b.annual)}</div>${uRow('月平均の変化',uSigned(Math.round((b.annual-b.before)/12)))}
+ ${b.capped?'<p>125％の上限に達する試算です。上限で抑えた分は残高に残ります。</p>':''}`:''}
+ <div id="loanLater">${uRow('5年後の残高',fmt(left(plan)))}${loanStress?uRow('設定どおりの場合との差',uSigned(left(plan)-left(base))):''}</div>
+ <p role="status">${warning}${plan.balloon>1000?'最終回に通常の返済に加え '+fmt(plan.balloon)+' が残る試算です。':''}</p>
+ <details><summary>教育費と退職後の残高</summary>
+ ${S('birth')? [60,65].filter(age=>S('birth')+age>THIS_YEAR).map(age=>uRow(age+'歳の年末',fmt(balance(age)))).join(''):uBtn('set-birth','生年を設定')}
+ ${peak?uRow(peak.year+'年の教育費ピーク',fmt(peak.edu))+uRow('同年の住宅返済との合計',fmt(peak.edu+plan.years[peak.year].paid)):uBtn('set-k1Year','子どもの生年と教育費を確認')}</details>
+ <details id="earlyLoan"><summary>繰上返済で減る利息</summary><p>基準残高から通常分を一度だけ繰上返済。次の見直しまで月額を維持します。</p>
+ <label>繰上額（万円） <input id="earlyAmount" type="number" min="0" step="1" inputmode="numeric" style="width:7em" value="${loanLump||''}" placeholder="例 100"></label><div aria-live="polite" id="earlySaving"></div></details>`:''}
+ <details><summary>更新のタイミングと計算方法</summary>
+ <p>毎月は引落額を銀行明細で確認。金利通知と増額返済の後に、返済後の年月・残高・うち増額分の残高をまとめて更新。見直し後は月額と増額分も更新し、次の見直し年を指定します。</p>
+ <p>元利均等。増額分は半年ごと、金利変更は1月、利息は月割り。${S('fiveCap')?'指定年の1月から5年ごとに残存期間で再計算。通常分と増額分をそれぞれ前回の125％以内と仮定。':'返済額は固定と仮定。'}最終回に残額を精算。年ごとの繰上額は12月に通常分へ充当。比較金利は今年以降に加算。日割り・手数料・税効果を除く概算です。銀行の通知を優先してください。</p></details>${tools}</div>`;
+ box.querySelectorAll('[data-stress]').forEach(el=>el.onclick=()=>{loanStress=+el.dataset.stress;mortgagePanel(box);box.querySelector('[aria-pressed=true]').focus({preventScroll:true})});
+ const input=byId('earlyAmount');
+ if(input){
+   input.oninput=()=>{
+     loanLump=Math.max(0,Math.floor(+input.value||0));
+     const trial=mortgageSchedule(loanStress,loanLump*10000);
+     uSet('earlySaving',uRow('実際に充当する額',fmt(trial.paidExtra))+uRow('利息の軽減額',fmt(plan.interest-trial.interest)));
+   };input.oninput();
+ }
+}
+
+
 function loanCase(balance,rate,payment,term){
  const r=rate/1200,interest=balance*r;
  let left=balance;
@@ -3825,6 +3964,7 @@ function loanCase(balance,rate,payment,term){
 }
 let loanChoice='';
 function loanView(){
+ if(S('monthlyDue'))return mortgagePanel(byId('loanBox'));
  const box=byId('loanBox'),bal=S('hBal'),yr=S('rateYear'),changed=yr>0&&yr<=THIS_YEAR;
  const base=changed?S('nextRate'):S('hRate'),next=yr>THIS_YEAR;
  const revised=S('hPay2')>0&&S('hRevY')>0&&S('hRevY')<=THIS_YEAR;
@@ -3844,7 +3984,7 @@ function loanView(){
  const snap=DB.auto.hbal&&DB.snaps.length?DB.snaps.at(-1):null;
  const settings=uBtn('loanEdit','住宅ローンの設定を開く')+(snap?uBtn('editAsset','資産の残高を更新'):'');
  box.innerHTML=`<summary><strong>住宅ローン</strong><span>${payment?'月平均 '+money(payment):'金利を試す'}</span><small>${hint}</small></summary>
- <div class="loanBody">${bal?uRow('現在の借入残高'+(snap?' ・ '+escK(snap.date):''),money(bal)):''}
+ <div class="loanBody">${loanFileButton()}${bal?uRow('現在の借入残高'+(snap?' ・ '+escK(snap.date):''),money(bal)):''}
  ${!bal||!payment?`<p>返済予定表で残高・適用金利・返済額を確認。${snap?'残高は「資産」で更新。':''}最終返済年月を入れると、完済に必要な月額も比べられます。</p>`:''}
  ${bal?`<p>${next?yr+'年の設定金利 '+rate(anchor):'基準金利 '+rate(base)} からの上昇幅を選択。試算だけで年表は変わりません。</p>
  <div class="loanOptions">${options.map(([id,label])=>`<button type="button" data-loan="${id}" aria-pressed="${selected[0]===id}">${label}</button>`).join('')}</div>`:''}
@@ -3918,7 +4058,7 @@ function uSearch(){
  for(const node of byId('setupForm').children){
    const all=node.firstChild.textContent.includes(q);
    const fields=[...node.querySelectorAll('.field')];
-   fields.forEach(f=>f.hidden=!all&&!f.textContent.normalize('NFKC').includes(q));
+   fields.forEach(f=>f.hidden=(!!S("monthlyDue")&&!!f.querySelector("#st-hPay,#st-hPay2"))||!all&&!f.textContent.normalize('NFKC').includes(q));
    node.hidden=fields.every(f=>f.hidden);node.open=!!q&&!node.hidden;if(!node.hidden)found++;
  }
  byId('uSearchMsg').hidden=!!found;
@@ -3926,7 +4066,7 @@ function uSearch(){
 function uUpcoming(k,d){
  if(!d.partial)return [];
  const prev=DB.months[shiftMonth(k,-1)]||{};
- return [['mort','住宅ローン'],['parking','駐車場'],['meiji','明治安田'],['ideco','確定拠出年金'],['orico','車ローン']].filter(([key])=>!d.v[key]).map(([key,title])=>[title,key==='orico'?carK(k):recVal(key,+k.slice(5))||prev[key]||0]).filter(x=>x[1]>0);
+ return [['mort','住宅ローン'],['parking','駐車場'],['meiji','明治安田'],['ideco','確定拠出年金'],['orico','車ローン']].filter(([key])=>!d.v[key]).map(([key,title])=>[title,key==='orico'?carK(k):(key==='mort'?mortgageDue(k):undefined)??(recVal(key,+k.slice(5))||prev[key]||0)]).filter(x=>x[1]>0);
 }
 function uBalances(){
  const map=new Map(),valid=a=>Array.isArray(a)&&a.length===4&&a.every(kNumber);
@@ -3958,7 +4098,7 @@ function uForecast(){
  const starting=has?balance.total:d.income-d.paid;
  const label=has?(d.partial?'引き落とし後の預金見込':'4口座の記録残高'):(d.partial?'引き落とし後の収支見込':'この月の収支');
  const unknown=[!d.v.jcb?'JCB':'',!d.v.smbc?'三井住友カード':'',!d.v.orico?'オリコの買い物分':''].filter(Boolean);
- const note=`<p>前月または定例額から推定。車は設定した返済額を使います。${unknown.length?unknown.join('・')+'など、':''}金額が未定の支払いは含みません。</p>`;
+ const note=`<p>前月または定例額から推定。車と詳細設定済みの住宅ローンは返済予定を優先します。${unknown.length?unknown.join('・')+'など、':''}金額が未定の支払いは含みません。</p>`;
  const state=uScenario[k]||(uScenario[k]={skip:[]});
  const list=todo.map(([l,n],i)=>`<label class="u-row"><span><input type="checkbox" data-est="${i}" ${state.skip.includes(l)?'':'checked'}>${l}</span><b>${moneyK(n)}</b></label>`).join('');
  const adjust=d.partial?'<details class="k-box"><summary>追加の入出金を試算する</summary>'+`<p>未確定のカード代などを足して試算できます。記録には残りません。</p>${uField('uExtra','追加の支払い')}${uField('uPlus','追加の入金')}<div class="u-row u-result"><span>試算後の${has?'預金':'収支'}</span><b id="uResult" aria-live="polite"></b></div></details>`:'';
@@ -4049,12 +4189,13 @@ function reality(rows){
 function scenarioHead(rows){
  const t=terms(outlook),pct=n=>Number((n*100).toFixed(2))+'%';
  const notes=[],check=(id,label)=>notes.push(uMenu('set-'+id,label,'設定を確認'));
+ if(S('monthlyDue')&&!mortgageValid())check('monthlyDue','詳細試算は未反映。住宅ローン条件を確認');
  if(!S('hBal')&&S('houseEnd')<=THIS_YEAR&&houseAnnual())check('houseEnd','住宅の返済が未反映。残高か最終返済年を入力');
  if(!S('cBal')&&S('carEnd')<=THIS_YEAR&&carAnnual())check('carEnd','車の返済が未反映。残高か最終返済年を入力');
  if(!S('hBal')&&!S('cBal'))check('hBal','ローン残高はどちらも0円。純資産に残債を含みません');
  if(S('hBal')&&!houseAnnual())check('hPay','住宅の返済額が0円です');
  if(S('cBal')&&!carAnnual())check('cPay','車の返済額が0円です');
- if(!S('hPay')&&houseAnnual()&&(S('hBal')||S('houseEnd')>THIS_YEAR))check('hPay','住宅の直近の引落額を12倍して仮置き中');
+ if(!S('monthlyDue')&&!S('hPay')&&houseAnnual()&&(S('hBal')||S('houseEnd')>THIS_YEAR))check('hPay','住宅の直近の引落額を12倍して仮置き中');
  if(!S('hBal')&&S('cBal')&&!houseAnnual())check('hBal','住宅のローンは未設定です');
  if(!S('stock')&&!S('annualBuy'))check('stock','証券と投資予定が0円。運用益は発生しません');
  if(!S('buyCost')&&!S('fixCost')&&!S('tripCost'))check('tripYear','旅行・買い替え・修繕の追加支出は0円です');
@@ -4091,7 +4232,7 @@ function uLongTerm(rows){
  uMenu('set-backYear','復職と時短勤務','世帯年収に未反映の増加分')+uMenu('set-tripYear','家族旅行','一度だけ、または指定の間隔で繰り返し')+
  uMenu('set-buyYear','車の買い替え')+uMenu('set-fixYear','住宅修繕')+
  `<details><summary>計算方法と注意点</summary><p>現在の残高を今年末と仮定し、翌年から年末ごとに試算。今年の残りの入出金は含みません。確定した連続12か月の実績は設定で自動反映できます。生活費に含めた教育費・旅行費を重ねて入力しないでください。</p>
- <p>標準は設定値。慎重は証券利回りを2ポイント下げ、物価と住宅金利を0.5ポイント上げます。楽観は逆方向です。住宅金利の下限は0%。金利変更で返済額は自動改定しません。</p>
+ <p>標準は設定値。慎重は証券利回りを2ポイント下げ、物価と住宅金利を0.5ポイント上げます。楽観は逆方向です。住宅金利の下限は0%。住宅の詳細計算で5年見直しを選んだ場合のみ返済額を自動改定します。</p>
  <p>預金は無利息。証券のみ年初残高に利回りを適用。黒字から設定額まで年末に投資。赤字は預金、証券の順に使い、不足は無利息で繰越。売却できない資産は「取り崩さない資産」に含めてください。保険やその他の負債は固定です。</p>
  <p>生活費と教育費は物価連動。教育費は子どもごとに年齢で概算。給与は退職年まで。特別費・年金は定額です。住宅返済は年 ${moneyK(houseAnnual())}、車は年 ${moneyK(carAnnual())} が基準。未設定の費用は0円です。</p></details>`):
  uBox('長期の試算を始める','<p>生年を確認し、手取り年収と年間の生活費を設定してください。月の実績は条件の入力前から見られます。</p>'+[['birth','生まれた年'],['incNow','手取り年収'],['living','年間の生活費']].map(([key,n])=>uMenu('set-'+key,n,'',S(key)?(key==='birth'?escK(S(key))+'年':moneyK(S(key))):'<em class="wait">未入力</em>')).join('')+uBtn('base','長期の条件を開く','k-primary'));
